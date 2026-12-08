@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Exam Study Guide</title>
+<meta name="claude:search" content="A closed-notes, no-calculator final exam study guide for a linear algebra, calculus and probability course for data science, covering Lectures 1 to 21. Each lecture lists the formulas to memorize, step-by-step hand procedures, worked examples and common traps, with a lecture map, checkboxes to track review, highlighted key points, and graphs for probability, statistics and distributions. It reads like a printed formula sheet or crib sheet.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool: dense, calm, exact; the formulas are the content
+   IDEA a printed exam formula sheet on graph paper, marked up in red pen and highlighter
+   PICTURE the lecture map: 21 lecture tiles grouped into five units, each ticking off as reviewed
+   COLOUR white graph paper, graphite ink, red-pen accent #d4372c, highlighter yellow for must-memorize boxes, five unit tints
+   TYPE Hanken Grotesk 800 for headings, Hanken Grotesk 400/600 for text, KaTeX for math
+   LAYOUT title + progress across the top, map full width beneath; lectures as cards in one column; phone stacks everything */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#15171a);--paper:light-dark(#fbfbf8,#1c1f23);--ink:light-dark(#1d1f22,#e7e8ea);--soft:light-dark(#5c6066,#a3a8ae);
+--rule:light-dark(#e3e4e0,#2e3238);--grid:light-dark(#eef0f3,#20242a);--red:light-dark(#d4372c,#ff7a6e);
+--hl:light-dark(#fff3a6,#4a4210);--hlb:light-dark(#e9d24a,#8a7a1e);
+--u1:light-dark(#2f6fde,#78a6ff);--u2:light-dark(#0f9488,#46c9bb);--u3:light-dark(#8a46d6,#b98af0);--u4:light-dark(#d9711b,#f5a35a);--u5:light-dark(#c2337a,#f07db4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.paper{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;letter-spacing:-.015em;margin:0;font-weight:800}
+h3{font-size:17px;margin:20px 0 6px;font-weight:700}
+p{margin:6px 0}
+.lede{font-size:17px;max-width:68ch;color:var(--soft)}
+.lede b{color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.prog{text-align:right}
+.prog .n{font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.prog .l{color:var(--soft);font-size:14px}
+.prog button{margin-top:8px;font:inherit;font-size:14px;background:none;border:1px solid var(--rule);color:var(--soft);border-radius:6px;padding:6px 10px;min-height:36px;cursor:pointer}
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:22px}
+.unit{border-top:4px solid var(--c);padding-top:8px}
+.unit .h{font-weight:700;font-size:14px;color:var(--c);margin-bottom:8px}
+.tiles{display:grid;gap:6px}
+.tile{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:7px 9px;min-height:44px;font-size:14px;line-height:1.25}
+.tile:hover{border-color:var(--c)}
+.tile .no{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;border:2px solid var(--c);color:var(--c)}
+.tile.done .no{background:var(--c);color:var(--bg)}
+.tile.done{color:var(--soft)}
+/* section navigation: sticky bar on narrow screens, sticky sidebar on wide ones */
+nav.side{--c:var(--red);position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--rule);scrollbar-width:thin}
+nav.side a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;padding:8px 10px;border-radius:6px;min-height:40px;display:flex;align-items:center;gap:8px}
+nav.side a:hover{background:var(--grid)}
+nav.side a.on{background:color-mix(in srgb,var(--c) 16%,transparent);box-shadow:inset 0 -3px var(--c)}
+nav.side a.done::after{content:"\2713";margin-left:auto;color:var(--c);font-weight:800}
+nav.side .ng{display:contents}
+nav.side .nh,nav.side .t{display:none}
+nav.side .k{color:var(--c)}
+.navtools{display:flex;gap:4px;flex:none}
+.navtools button{font:inherit;font-size:13px;background:none;border:1px solid var(--rule);color:var(--soft);border-radius:6px;padding:4px 10px;min-height:36px;cursor:pointer;white-space:nowrap}
+.navtools button:hover{color:var(--ink);border-color:var(--soft)}
+@media(min-width:1100px){
+ html{scroll-padding-top:16px}
+ .layout{display:grid;grid-template-columns:250px minmax(0,1fr)}
+ nav.side{flex-direction:column;align-items:stretch;gap:1px;height:100vh;overflow:hidden auto;padding:16px 12px 32px;border-bottom:0;border-right:1px solid var(--rule)}
+ nav.side a{min-height:34px;padding:6px 10px;line-height:1.25}
+ nav.side a.on{box-shadow:inset 3px 0 var(--c)}
+ nav.side .ng{display:block;margin-top:12px}
+ nav.side .nh{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--c);padding:4px 10px}
+ nav.side .t{display:inline;font-weight:500}
+ nav.side .k{flex:none;width:2.3em}
+ .navtools{margin-bottom:12px}.navtools button{flex:1}
+}
+/* collapsible sections */
+.tog{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:.45em;border-radius:6px}
+.tog:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.tog::before{content:"";flex:none;width:.38em;height:.38em;border-right:3px solid var(--soft);border-bottom:3px solid var(--soft);transform:translateY(-.12em) rotate(45deg);margin-right:.1em}
+.tog[aria-expanded=false]::before{transform:rotate(-45deg)}
+.tog:hover::before{border-color:var(--ink)}
+.band.collapsed{padding-block:18px}
+.lec.collapsed{padding-block:8px}
+@media(prefers-reduced-motion:no-preference){.tog::before{transition:transform .2s}}
+@media print{.cbody[hidden]{display:block!important}nav.side,.navtools{display:none}.layout{display:block}}
+.core{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:16px}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:16px 18px}
+.lec{background:var(--bg);border:1px solid var(--rule);border-left:5px solid var(--c);border-radius:10px;padding:18px clamp(14px,3vw,28px);margin:18px 0}
+.lh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px}
+.lh .k{color:var(--c);font-weight:800}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--soft);cursor:pointer;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:4px 28px}
+.mem{background:var(--hl);border-left:4px solid var(--hlb);padding:8px 12px;margin:8px 0;border-radius:4px;overflow-x:auto}
+.trap{border-left:4px solid var(--red);padding:6px 12px;margin:8px 0;background:color-mix(in srgb,var(--red) 7%,transparent);border-radius:4px}
+.trap b:first-child{color:var(--red)}
+.ex{border:1px dashed var(--rule);border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto}
+.ex .t{font-weight:700;font-size:14px;color:var(--soft)}
+ol,ul{padding-left:22px;margin:6px 0}
+li{margin:3px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;border-bottom:2px solid var(--ink)}
+.note{font-size:14px;color:var(--soft)}
+.katex-display{margin:.5em 0;overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.katex{font-size:1.06em}
+footer{color:var(--soft);font-size:14px}
+mark{background:linear-gradient(transparent 38%,var(--hl) 38%);color:inherit;padding:0 2px;font-weight:600}
+.key{border:2px solid var(--red);border-radius:8px;padding:10px 14px;margin:10px 0;background:var(--bg)}
+.key::before{content:"Key point";display:block;font-weight:800;font-size:13px;color:var(--red);margin-bottom:2px}
+.key.list::before{content:"Key points"}
+.key ul{margin:4px 0}
+.vizrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:12px 0}
+figure.viz{margin:0;border:1px solid var(--rule);border-radius:8px;padding:10px;background:var(--paper)}
+figure.viz svg{display:block;width:100%;height:auto;max-width:520px;margin:0 auto;overflow:visible}
+figure.viz figcaption{font-size:14px;color:var(--soft);margin-top:6px;line-height:1.4}
+figure.viz figcaption b{color:var(--ink)}
+.viz text{font:600 12px "Hanken Grotesk",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px}
+.viz text.s{font-weight:500;font-size:11px;fill:var(--soft)}
+.viz .ax{stroke:var(--soft);stroke-width:1}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin:12px 0}
+.dgrid figure.viz figcaption{font-size:13px}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;margin:12px 0}
+.flow div{border:1px solid var(--rule);border-left:4px solid var(--u5);border-radius:6px;padding:8px 12px;background:var(--bg);font-size:15px}
+.flow b{display:block}
+.jt td,.jt th{text-align:center}
+.jt .hit{background:var(--hl);font-weight:700}
+.jt .sum{font-weight:700;color:var(--u5)}
+@media(max-width:900px){.map{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.top{grid-template-columns:1fr}.prog{text-align:left}.map{grid-template-columns:repeat(2,minmax(0,1fr))}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700;flex:none;width:7em}}
+@media(prefers-reduced-motion:no-preference){.tile .no{transition:background .25s,color .25s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band paper">
+<div class="wrap">
+ <div class="top">
+  <div>
+   <h1>Final exam study guide, Lectures 1–21</h1>
+   <p class="lede">Closed notes, no calculator. For each lecture: the <b>key point</b> (red box), the <b>formulas to memorize</b> (yellow), the <b>hand procedures</b>, and the <b>traps</b> (red). Lectures 19–21 include graphs. Built from Prof. Wu's slides and both exam-prep decks. Leaving radicals and fractions unsimplified (like $\sqrt{29}$ or $4^{20}$) is allowed.</p>
+  </div>
+  <div class="prog"><div class="n" id="cnt">0/21</div><div class="l">lectures reviewed</div><button id="reset" type="button">Clear ticks</button></div>
+ </div>
+ <div class="map" id="map"></div>
+</div>
+</header>
+
+<div class="layout">
+<nav class="side" id="nav" aria-label="Sections">
+ <a href="#core">Core sheet</a><a href="#traps">Top traps</a>
+ <a href="#l1">L1</a><a href="#l2">L2</a><a href="#l3">L3</a><a href="#l4">L4</a><a href="#l5">L5</a><a href="#l6">L6</a><a href="#l7">L7</a><a href="#l8">L8</a><a href="#l9">L9</a><a href="#l10">L10</a><a href="#l11">L11</a><a href="#l12">L12</a><a href="#l13">L13</a><a href="#l14">L14</a><a href="#l15">L15</a><a href="#l16">L16</a><a href="#l17">L17</a><a href="#l18">L18</a><a href="#l19">L19</a><a href="#l20">L20</a><a href="#l21">L21</a><a href="#types">Question types</a>
+</nav>
+
+<main>
+<section class="band" id="core">
+<div class="wrap">
+<h2>One-page core sheet: the 30 lines you must be able to write from memory</h2>
+<div class="core">
+ <div class="card"><h3>Vectors and matrices</h3>
+ $\|x\|_1=\sum|x_i|,\ \|x\|_2=\sqrt{\sum x_i^2},\ \|x\|_\infty=\max|x_i|$<br>
+ $\|x\|_2^2=x^\top x,\quad \hat x=x/\|x\|_2$<br>
+ $\|A\|_F=\sqrt{\sum a_{ij}^2},\ \langle A,B\rangle=\mathrm{Tr}(A^\top B)=\sum a_{ij}b_{ij}$<br>
+ $\mathrm{Tr}(ab^\top)=a^\top b,\quad (AB)^\top=B^\top A^\top$<br>
+ $x^\top y=\|x\|\|y\|\cos\theta$</div>
+ <div class="card"><h3>Determinant and inverse</h3>
+ $\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc,\quad \begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$<br>
+ $|cA|=c^n|A|,\ |AB|=|A||B|,\ |A^\top|=|A|,\ |A^{-1}|=1/|A|$<br>
+ Triangular or block triangular: det is the product of the diagonal (blocks)<br>
+ $(AB)^{-1}=B^{-1}A^{-1},\ (cA)^{-1}=\tfrac1cA^{-1}$; $[A|I]\to[I|A^{-1}]$</div>
+ <div class="card"><h3>Systems, rank, spaces</h3>
+ Row $[0\cdots0\,|\,c\neq0]$: no solution. Free variable and no contradiction: infinitely many<br>
+ rank = number of pivots; free variables = redundant vectors<br>
+ $\mathrm{rank}(A)+\dim\mathcal N(A)=\#\text{columns}$<br>
+ Dependent $\iff$ $A\alpha=0$ has a nonzero solution $\iff$ nontrivial null space</div>
+ <div class="card"><h3>Projection and orthonormality</h3>
+ $\alpha=v^\top\hat u,\ \ d=(v^\top\hat u)\hat u=\frac{v^\top u}{u^\top u}u,\ \ \text{error}=\|v-d\|_2$<br>
+ Orthonormal rows $U$: coordinates $Ux$, projection $U^\top Ux$<br>
+ Square orthonormal: $U^{-1}=U^\top$; test with $VV^\top=I$</div>
+ <div class="card"><h3>Eigen and SVD</h3>
+ $Av=\lambda v,\ \ |A-\lambda I|=0$, eigenvectors $=\mathcal N(A-\lambda I)$<br>
+ $A=V\Lambda V^{-1}$; symmetric: $A=V\Lambda V^\top=\sum\lambda_iv_iv_i^\top$<br>
+ $A^n=V\Lambda^nV^{-1}$<br>
+ SVD: $\sigma_i=\sqrt{\lambda_i(A^\top A)}$; standard $A=U\Sigma V^\top$, $u_i=\frac{1}{\sigma_i}Av_i$<br>
+ Rank-$k$: $\hat A_k=\sum_{i\le k}\sigma_iu_iv_i^\top$</div>
+ <div class="card"><h3>Calculus and optimization</h3>
+ $\nabla(y^\top x)=y,\ \nabla(x^\top Ax)=(A+A^\top)x$ ($2Ax$ if symmetric)<br>
+ $\nabla\|x\|_2=x/\|x\|_2,\ \nabla\|x\|_2^2=2x,\ \nabla\|x\|_1=\mathrm{sign}(x)$<br>
+ $\sigma'(x)=\sigma(x)(1-\sigma(x))$<br>
+ Closed form: set $\nabla f=0$. GD: $x\leftarrow x-\eta\nabla f(x)$<br>
+ Regression: $w=(\Phi^\top\Phi)^{-1}\Phi^\top y$, $\nabla\mathcal L=\frac2n\Phi^\top(\Phi w-y)$</div>
+ <div class="card"><h3>Probability</h3>
+ $p(x|y)=\frac{p(x,y)}{p(y)},\ \ p(x|y)=\frac{p(y|x)p(x)}{p(y)}$<br>
+ $p(x)=\sum_y p(x,y)$; independent: $p(x,y)=p(x)p(y)$<br>
+ $P(A\cup B)=P(A)+P(B)-P(A\cap B)$<br>
+ $\int_a^b f=F(b)-F(a)$; $P(X=c)=0$ for continuous $X$</div>
+ <div class="card"><h3>Statistics and distributions</h3>
+ $\mathbb E[X]=\sum x\,p(x)$; $Var=\mathbb E[(X-\mu)^2]$, $\tfrac1n$ population, $\tfrac1{n-1}$ sample<br>
+ $Cov=\tfrac1n\sum(x_i-\bar x)(y_i-\bar y)$, $\rho=\frac{Cov}{\sigma_x\sigma_y}\in[-1,1]$<br>
+ Bernoulli $\theta^x(1-\theta)^{1-x}$; Poisson $\frac{\theta^xe^{-\theta}}{x!}$ ($\theta$=mean)<br>
+ Exponential $\theta e^{-\theta x}$ ($\theta$=1/mean); Gaussian $\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$</div>
+</div>
+</div>
+</section>
+
+<section class="band paper" id="traps">
+<div class="wrap">
+<h2>Top traps across the course</h2>
+<div class="cols">
+<ul>
+<li><b>Order reverses</b> in $(AB)^\top=B^\top A^\top$ and $(AB)^{-1}=B^{-1}A^{-1}$. Matrix multiplication is not commutative.</li>
+<li><b>Vectors are columns.</b> In a data matrix $X$, each sample is a <i>row</i> ($x_i^\top$).</li>
+<li><b>$|cA|=c^n|A|$</b>, not $c|A|$. For a $7\times7$ matrix, $|2D|=2^7|D|$.</li>
+<li><b>Fat matrices</b> (fewer equations than unknowns) never have a unique solution. Only square matrices can be invertible.</li>
+<li><b>A $0=0$ row</b> is not a contradiction, and by itself it does not mean infinitely many solutions. Count the pivots.</li>
+<li><b>Rank uses $A$ only</b>, not the augmented column.</li>
+<li><b>Projection direction:</b> the hatted vector is the one projected <i>onto</i>. $v$ onto $u$ and $u$ onto $v$ give different points and errors.</li>
+</ul>
+<ul>
+<li><b>$U^\top Ux$ only works for an orthonormal basis.</b> Normalize first.</li>
+<li><b>Spectral theorem needs normalized eigenvectors.</b> Unnormalized ones give $\sum\lambda_iv_iv_i^\top\neq A$.</li>
+<li><b>Non-symmetric:</b> use $V^{-1}$, never $V^\top$.</li>
+<li><b>SVD signs:</b> compute one side and get the other with $u_i=Av_i/\sigma_i$. Computing both null spaces separately can flip a sign.</li>
+<li><b>SVD naming flips</b> between L12 ($A=V\Sigma U^\top$) and L13 (standard $A=U\Sigma V^\top$). Say which convention you use.</li>
+<li><b>Variance: $1/n$ vs $1/(n-1)$.</b> Use the same factor in a correlation's numerator and denominator.</li>
+<li><b>Poisson vs exponential:</b> Poisson $\theta$ = mean count; exponential $\theta$ = 1/mean time.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="band" id="lectures">
+<div class="wrap">
+
+<!-- L1 -->
+<article class="lec" id="l1" style="--c:var(--u1)">
+<div class="lh"><h2><span class="k">L1</span> Vectors and norms</h2><label class="chk"><input type="checkbox" data-l="1">Reviewed</label></div>
+<p class="key">A norm measures a vector's <mark>size</mark>. Know $L_1$ (sum of absolute values), $L_2$ (square root of the sum of squares), and $L_\infty$ (largest absolute value), plus <mark>$\|x\|_2^2=x^\top x$</mark>.</p>
+<div class="cols"><div>
+<h3>Notation and operations</h3>
+<ul>
+<li>A vector is a <b>column</b>; $x\in\mathbb R^3$ has 3 entries. Lowercase letters are vectors, uppercase letters are matrices.</li>
+<li>Element-wise: $x+y$, $x-1$ (subtract from every entry), Hadamard $x\odot y$.</li>
+<li>Dot or inner product: $x^\top y=\langle x,y\rangle=\sum_i x_iy_i$, a <b>scalar</b>.</li>
+<li>Outer product: $xy^\top$ (also written $x\otimes y^\top$), an $m\times n$ <b>matrix</b>. Example: $\begin{bmatrix}2\\-1\end{bmatrix}[3\ 4\ 1]=\begin{bmatrix}6&8&2\\-3&-4&-1\end{bmatrix}$.</li>
+<li>Column minus row ($x-2y^\top$) is <b>undefined</b> (NumPy broadcasting allows it anyway).</li>
+<li>Properties: associative, commutative ($a^\top b=b^\top a$), distributive ($a^\top(b+c)=a^\top b+a^\top c$).</li>
+</ul>
+<h3>Unit vectors</h3>
+<div class="mem">$\hat v=\dfrac{v}{\|v\|_2}$, which has length 1. Example: $[3,4]^\top\to[\tfrac35,\tfrac45]^\top$.</div>
+</div><div>
+<h3>Norms</h3>
+<div class="mem">$$\|x\|_p=\Big(\sum_i|x_i|^p\Big)^{1/p},\quad \|x\|_1=\sum|x_i|,\quad \|x\|_2=\sqrt{\sum x_i^2},\quad \|x\|_\infty=\max_i|x_i|$$
+$\|x\|_0$ = number of non-zero entries (it is <b>not</b> a true norm). $\quad\|x\|_2^2=x^\top x$.</div>
+<p><b>Three norm properties:</b> (1) $\|x\|\ge0$, and $=0$ only if $x=0$. (2) $\|\alpha x\|=|\alpha|\|x\|$. (3) Triangle inequality $\|x+y\|\le\|x\|+\|y\|$.</p>
+<p>Which norm to use depends on meaning: a bird flies the $L_2$ distance, a pedestrian on a grid walks the $L_1$ distance, and the longest of several paths is the $L_\infty$.</p>
+<div class="ex"><span class="t">Example</span> $v=[4,3]^\top$: $\|v\|_1=7$, $\|v\|_2=5$, $\|v\|_\infty=4$, $\|v\|_0=2$.</div>
+<div class="trap"><b>Trap:</b> norms are not linear. $\|b+d\|_1+\|b-d\|_1\neq2\|b\|_1+2\|d\|_1$ in general.</div>
+</div></div>
+</article>
+
+<!-- L2 -->
+<article class="lec" id="l2" style="--c:var(--u1)">
+<div class="lh"><h2><span class="k">L2</span> Matrix operations and properties</h2><label class="chk"><input type="checkbox" data-l="2">Reviewed</label></div>
+<p class="key">Matrix product = <mark>row · column</mark>, and the inner sizes must match. <mark>$(AB)^\top=B^\top A^\top$</mark>, and $AB\neq BA$.</p>
+<div class="cols"><div>
+<h3>Shapes and operations</h3>
+<ul>
+<li>$X\in\mathbb R^{m\times n}$ has $m$ rows and $n$ columns. <b>Fat</b>: more columns than rows. <b>Tall</b>: more rows. <b>Square</b>: equal.</li>
+<li>Transpose $(X^\top)_{ij}=X_{ji}$, and $(X^\top)^\top=X$.</li>
+<li>Addition and Hadamard need the <b>same shape</b>.</li>
+<li>Matrix product $(XZ)_{ij}=\sum_kX_{ik}Z_{kj}$ (row $i$ · column $j$). $(m\times n)(n\times p)=m\times p$.</li>
+<li>$\mathrm{Diag}(X)$ = vector of the diagonal. $\mathrm{Tr}(X)=\sum_iX_{ii}$.</li>
+</ul>
+<div class="mem">$$\langle X,Y\rangle=\mathrm{Tr}(X^\top Y)=\mathrm{Tr}(XY^\top)=\sum_{i,j}X_{ij}Y_{ij},\qquad \mathrm{Tr}(vv^\top)=\|v\|_2^2,\quad \mathrm{Tr}(ab^\top)=a^\top b$$</div>
+</div><div>
+<h3>Properties</h3>
+<div class="mem">$(AB)C=A(BC)$, $\quad A(B+C)=AB+AC$, $\quad (A+B)^\top=A^\top+B^\top$, $\quad\boxed{(AB)^\top=B^\top A^\top}$, $\quad AB\neq BA$ in general.</div>
+<h3>Systems as matrices</h3>
+<p>Row $i$ of $A$ holds the coefficients of equation $i$ (a missing variable gets 0). $A$ is (number of equations) × (number of variables).</p>
+<div class="ex"><span class="t">Quadratic form</span> $z^\top Xz$ with $X=\begin{bmatrix}1&0&1\\2&1&0\\1&0&0\end{bmatrix}$: compute $Xz=[z_1+z_3,\ 2z_1+z_2,\ z_1]^\top$, then $z^\top(Xz)=z_1^2+2z_1z_2+2z_1z_3+z_2^2$.</div>
+<div class="trap"><b>Trap:</b> NumPy's <code>np.inner(X,Y)</code> gives $XY^\top$ and is missing the trace.</div>
+</div></div>
+</article>
+
+<!-- L3 -->
+<article class="lec" id="l3" style="--c:var(--u1)">
+<div class="lh"><h2><span class="k">L3</span> Gaussian elimination</h2><label class="chk"><input type="checkbox" data-l="3">Reviewed</label></div>
+<p class="key">Use the three row operations to reach <mark>RREF</mark> (zeros above and below every leading 1). That is the form the exam asks for.</p>
+<div class="cols"><div>
+<h3>Three legal row operations</h3>
+<ol><li><b>Scale</b> a row: $2e_1\to e_1$.</li><li><b>Swap</b> rows: $e_1\leftrightarrow e_2$.</li><li><b>Combine</b>: $e_2-3e_1\to e_2$.</li></ol>
+<p>Work on the augmented matrix $[A\,|\,b]$.</p>
+<div class="mem"><b>REF</b>: zeros below each leading 1. <b>RREF</b>: zeros above and below each leading 1. <b>The exam asks for RREF.</b></div>
+</div><div>
+<h3>Procedure</h3>
+<ol>
+<li><b>Forward elimination:</b> make the top-left entry 1 (swap or divide), zero out everything below it, ignore that row and column, repeat. Result: REF.</li>
+<li><b>Backward substitution:</b> from the bottom-right pivot, zero out everything above each pivot, moving left. Result: RREF.</li>
+<li><b>Check</b> by plugging $x$ back into the original equations.</li>
+</ol>
+<div class="ex"><span class="t">Example</span> $\left[\begin{array}{ccc|c}1&0&3&7\\2&1&0&2\\2&4&1&4\end{array}\right]\xrightarrow{e_2-2e_1,\ e_3-2e_1}\left[\begin{array}{ccc|c}1&0&3&7\\0&1&-6&-12\\0&4&-5&-10\end{array}\right]\xrightarrow{e_3-4e_2,\ e_3/19}\left[\begin{array}{ccc|c}1&0&3&7\\0&1&-6&-12\\0&0&1&2\end{array}\right]\to x=[1,0,2]^\top$</div>
+</div></div>
+</article>
+
+<!-- L4 -->
+<article class="lec" id="l4" style="--c:var(--u1)">
+<div class="lh"><h2><span class="k">L4</span> Unique, no, and infinite solutions</h2><label class="chk"><input type="checkbox" data-l="4">Reviewed</label></div>
+<p class="key"><mark>A row $0=c\neq0$ means no solution; a free variable means infinitely many; a pivot in every column means unique.</mark> Fat matrices are never unique.</p>
+<div class="cols"><div>
+<h3>Rules from the REF (memorize)</h3>
+<div class="mem"><ul>
+<li>Row $[0\ \cdots\ 0\,|\,b]$ with $b\neq0$: <b>no solution</b> (a contradiction).</li>
+<li>A pivot in <b>every</b> variable column: <b>unique</b> solution.</li>
+<li>At least one <b>free</b> variable and no contradiction: <b>infinitely many</b>.</li>
+</ul></div>
+<p><b>Leading (pivot) variable:</b> the column of the first non-zero entry in each REF row. All other variables are <b>free</b>.</p>
+<h3>Shape hints</h3>
+<p>Square or tall: unique, none, or infinite. <b>Fat</b> (fewer equations than unknowns): <b>only none or infinite</b>.</p>
+<p>Geometry: lines cross at one point (unique), are parallel (none), or are the same line (infinite).</p>
+</div><div>
+<h3>Writing infinite solutions</h3>
+<ol><li>Reduce to RREF.</li><li>Write every leading variable in terms of the free variables only.</li><li>Write each free variable as itself ($x_3=x_3$).</li><li>Stack into a solution matrix times $[1,\text{free vars}]^\top$.</li></ol>
+<div class="ex"><span class="t">Example</span> RREF gives $x_1=x_2$ and $x_3=2-3x_4$:
+$$\begin{bmatrix}x_1\\x_2\\x_3\\x_4\end{bmatrix}=\begin{bmatrix}0&1&0\\0&1&0\\2&0&-3\\0&0&1\end{bmatrix}\begin{bmatrix}1\\x_2\\x_4\end{bmatrix}$$</div>
+<div class="trap"><b>Trap:</b> a $0=0$ row is harmless. Ask whether there are enough pivots for the number of variables.</div>
+</div></div>
+</article>
+
+<!-- L5 -->
+<article class="lec" id="l5" style="--c:var(--u1)">
+<div class="lh"><h2><span class="k">L5</span> Matrix transformations (Disney and Pixar)</h2><label class="chk"><input type="checkbox" data-l="5">Reviewed</label></div>
+<p class="key">A matrix is a function that moves points. <mark>To rotate or scale an object in place: center it, transform it, move it back.</mark></p>
+<div class="cols"><div>
+<ul>
+<li>A matrix acts like a function: $x\mapsto Ax$ moves a point or redirects an arrow.</li>
+<li>$Ix=x$ ($I$ is square and must match the vector's size). The zero matrix sends everything to $0$.</li>
+<li>Scaling: $cI$ stretches uniformly. $\mathrm{diag}(2,3)$ stretches dimension 1 by 2 and dimension 2 by 3.</li>
+</ul>
+<h3>Rotation</h3>
+<div class="mem">Prof. Wu's 2D rotation is <b>clockwise</b> by $\theta$: $\ R=\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix}$<br>
+(the standard counter-clockwise form is $\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}$; clockwise = plug in $-\theta$)<br>
+$R_z(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{bmatrix}$; $R_x$ and $R_y$ keep the 1 on their own axis. Rotation preserves length.</div>
+<div class="ex"><span class="t">Exam prep</span> 90° clockwise: $\begin{bmatrix}0&1\\-1&0\end{bmatrix}$.</div>
+</div><div>
+<h3>Special matrices</h3>
+<div class="mem">$\mathbb 1^\top v=\sum v_i$ (sum). $\ x\mathbb 1^\top$ makes copies of $x$ as columns. $\ \mathbb 1\mathbb 1^\top$ is the all-ones matrix.<br>
+Centering matrix: $\ C=I-\tfrac1n\mathbb 1\mathbb 1^\top$, and $CX$ subtracts the column means (rows of $X$ are points).</div>
+<p>$\tfrac1n\mathbb 1^\top X$ is the mean point. Shift all points by $z$: $X^\top+z\mathbb 1^\top$.</p>
+<p><b>To rotate or scale an object in place:</b> center it ($CX$), apply the rotation or scaling, then add the mean back.</p>
+<div class="ex"><span class="t">Example</span> $n=2$: $C=\begin{bmatrix}\frac12&-\frac12\\-\frac12&\frac12\end{bmatrix}$. With $X=\begin{bmatrix}1&1\\1&0\end{bmatrix}$, $CX=\begin{bmatrix}0&\frac12\\0&-\frac12\end{bmatrix}$.</div>
+<p>Interpolation: to move from $x$ to $y$, use $x+t(y-x)$ for $t$ from 0 to 1.</p>
+</div></div>
+</article>
+
+<!-- L6 -->
+<article class="lec" id="l6" style="--c:var(--u1)">
+<div class="lh"><h2><span class="k">L6</span> Determinant, Frobenius norm, inverse</h2><label class="chk"><input type="checkbox" data-l="6">Reviewed</label></div>
+<p class="key"><mark>Triangular determinant = product of the diagonal</mark>, $|cA|=c^n|A|$, and the 2×2 inverse is swap, negate, divide by the determinant.</p>
+<div class="cols"><div>
+<div class="mem">$\|A\|_F=\sqrt{\sum_{ij}a_{ij}^2}$<br>
+$\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$, $\quad\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=a(ei-fh)-b(di-fg)+c(dh-eg)$<br>
+Cofactor signs along row 1: $+,-,+,-,\dots$; each entry times the det of the matrix with its row and column deleted.</div>
+<p>Geometric meaning: the area or volume spanned by the columns.</p>
+<h3>Determinant properties</h3>
+<ol><li>Triangular or diagonal: <b>product of the diagonal</b>.</li><li>$|cA|=c^n|A|$ for $n\times n$ $A$.</li><li>$|AB|=|A||B|$.</li><li>$|A^\top|=|A|$.</li><li>Block triangular $\begin{bmatrix}A&B\\0&D\end{bmatrix}$: $|A||D|$.</li><li>$|A^{-1}|=1/|A|$, $\ |(AB)^{-1}|=\frac{1}{|A||B|}$.</li></ol>
+<div class="ex"><span class="t">Example</span> $\det\begin{bmatrix}2&-3&1\\2&0&-1\\1&4&5\end{bmatrix}=2(0+4)+3(10+1)+1(8-0)=49$.</div>
+</div><div>
+<h3>Inverse</h3>
+<div class="mem">$A^{-1}A=AA^{-1}=I$. $\quad\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\dfrac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$ (swap the diagonal, negate the off-diagonal, divide by det).<br>
+Gauss–Jordan: $[A\,|\,I]\to[I\,|\,A^{-1}]$. Then $Ax=y\Rightarrow x=A^{-1}y$.</div>
+<h3>Inverse properties</h3>
+<p>Unique. $(AB)^{-1}=B^{-1}A^{-1}$. $(A^\top)^{-1}=(A^{-1})^\top$. $(cA)^{-1}=\frac1cA^{-1}$. $\mathrm{diag}(d_i)^{-1}=\mathrm{diag}(1/d_i)$. Block diagonal: invert each block.</p>
+<p>Schur complement (with $S=D-CA^{-1}B$): $\begin{bmatrix}A&B\\C&D\end{bmatrix}^{-1}=\begin{bmatrix}A^{-1}+A^{-1}BS^{-1}CA^{-1}&-A^{-1}BS^{-1}\\-S^{-1}CA^{-1}&S^{-1}\end{bmatrix}$</p>
+<div class="trap"><b>Trap:</b> a <b>singular</b> matrix is square with no inverse ($\det=0$; a zero row appears in Gauss–Jordan). Tall and fat matrices are never invertible.</div>
+</div></div>
+</article>
+
+<!-- L7 -->
+<article class="lec" id="l7" style="--c:var(--u1)">
+<div class="lh"><h2><span class="k">L7</span> Span, rank, linear dependence</h2><label class="chk"><input type="checkbox" data-l="7">Reviewed</label></div>
+<p class="key"><mark>rank = number of pivots</mark>. Vectors are <mark>dependent</mark> if some combination with not-all-zero coefficients equals 0 (a free variable exists).</p>
+<div class="cols"><div>
+<div class="mem">$\mathrm{Span}(V)=\{\alpha_1v_1+\alpha_2v_2+\cdots:\alpha_i\in\mathbb R\}$<br>
+$u\in\mathrm{Span}(V)\iff$ some $\alpha$ solves $[v_1\ v_2\ \cdots]\alpha=u$.</div>
+<p>Vocabulary: basis vectors (the tools), coefficients $\alpha$ (effort) and $\beta$ (fate).</p>
+<h3>Is $y$ in the span?</h3>
+<ol><li>Put the vectors in the <b>columns</b> of $A$.</li><li>Row-reduce $[A\,|\,y]$.</li><li>Consistent (unique or infinite): yes. Row $[0\cdots0\,|\,c\neq0]$: no.</li></ol>
+<h3>Rank</h3>
+<div class="mem">rank = number of pivots = true number of dimensions spanned. Free variables = redundant vectors. Full rank: rank = number of vectors.</div>
+<p>Rank depends on the matrix only, not on the target $y$.</p>
+</div><div>
+<h3>Linear dependence (definition, asked on both preps)</h3>
+<div class="mem">$v_1,\dots,v_k$ are <b>linearly dependent</b> if there exist scalars $\alpha_1,\dots,\alpha_k$, <b>not all zero</b>, with $\alpha_1v_1+\cdots+\alpha_kv_k=0$. If only $\alpha=0$ works, they are <b>independent</b>.</div>
+<p>Test: solve $[v_1\cdots v_k]\alpha=0$. A free variable means dependent. Shortcut: rank &lt; number of vectors means dependent. More vectors than dimensions (4 vectors in $\mathbb R^3$) means always dependent.</p>
+<div class="ex"><span class="t">Example</span> $\begin{bmatrix}1&1&2\\0&1&2\end{bmatrix}\to\begin{bmatrix}1&0&0\\0&1&2\end{bmatrix}$: rank 2, one redundant vector, so the columns are dependent.</div>
+</div></div>
+</article>
+
+<!-- L8 -->
+<article class="lec" id="l8" style="--c:var(--u2)">
+<div class="lh"><h2><span class="k">L8</span> Projection and error</h2><label class="chk"><input type="checkbox" data-l="8">Reviewed</label></div>
+<p class="key"><mark>$d=(v^\top\hat u)\hat u$</mark> is the closest point to $v$ on the line through $u$, and <mark>error = $\|v-d\|_2$</mark>. Always normalize $u$ first.</p>
+<div class="cols"><div>
+<div class="mem">$$x^\top y=\|x\|_2\|y\|_2\cos\theta\quad\Rightarrow\quad\cos\theta=\hat x^\top\hat y$$
+Point at distance $k$ along $x$: $\ k\hat x=\dfrac{k}{\|x\|_2}x$.</div>
+<h3>Projecting $v$ onto $u$</h3>
+<div class="mem">$$\alpha=v^\top\hat u,\qquad d=(v^\top\hat u)\,\hat u=\frac{v^\top u}{u^\top u}\,u,\qquad e=v-d,\qquad\text{error}=\|v-d\|_2$$</div>
+<ol><li>$\hat u=u/\|u\|_2$.</li><li>$\alpha=v^\top\hat u$ (scalar distance along $u$).</li><li>$d=\alpha\hat u$.</li><li>$e=v-d$, error $=\|e\|_2$.</li></ol>
+</div><div>
+<div class="ex"><span class="t">Example</span> $v=[1,2]^\top$ onto $u=[3,1]^\top$: $d=\frac{5}{10}[3,1]^\top=[\frac32,\frac12]^\top$, error $=\|[-\frac12,\frac32]\|=\sqrt{2.5}$.<br>
+Reverse ($u$ onto $v$): $d=\frac55[1,2]^\top=[1,2]^\top$, error $=\|[2,-1]\|=\sqrt5$. Different!</div>
+<p><b>Misunderstanding between two people</b> = $\|d_1-d_2\|_2$, the distance between the two projections of the same $x$ onto each person's basis.</p>
+<div class="trap"><b>Trap:</b> watch the sign of $\alpha$ (it can be negative). The hatted vector is the one projected <i>onto</i>.</div>
+</div></div>
+</article>
+
+<!-- L9 -->
+<article class="lec" id="l9" style="--c:var(--u2)">
+<div class="lh"><h2><span class="k">L9</span> Orthogonality and coordinate systems</h2><label class="chk"><input type="checkbox" data-l="9">Reviewed</label></div>
+<p class="key">With an <mark>orthonormal</mark> basis, $U^{-1}=U^\top$ and the projection is <mark>$U^\top Ux$</mark>. This shortcut fails for non-orthonormal bases.</p>
+<div class="cols"><div>
+<div class="mem"><b>Orthogonal</b>: $v_i^\top v_j=0$ for $i\neq j$. <b>Orthonormal</b>: also $\|v_i\|=1$.<br>
+Stack the vectors as rows of $V$: the Gram matrix $VV^\top$ is diagonal if orthogonal, and $=I$ if orthonormal.<br>
+Square $U$ with orthonormal rows: $\ \boxed{U^{-1}=U^\top}$</div>
+<p>Any orthogonal basis becomes orthonormal by normalizing each vector. You must check <b>every pair</b>.</p>
+</div><div>
+<h3>Projecting onto several vectors</h3>
+<div class="mem">With orthonormal rows $U=\begin{bmatrix}u_1^\top\\u_2^\top\\\vdots\end{bmatrix}$: coordinates $\alpha=Ux$, projection $d=\sum_i(x^\top u_i)u_i=U^\top Ux$.</div>
+<div class="trap"><b>Trap:</b> $V^\top Vx$ gives the wrong answer if $V$ is not orthonormal.</div>
+<p><b>Change of perspective:</b> coordinates in a friend's basis are $Ux$. To rotate about an arbitrary axis: change basis ($Vx$), rotate about $z$ ($R_zVx$), change back ($V^\top R_zVx$).</p>
+</div></div>
+</article>
+
+<!-- L10 -->
+<article class="lec" id="l10" style="--c:var(--u2)">
+<div class="lh"><h2><span class="k">L10</span> Row, column, and null spaces</h2><label class="chk"><input type="checkbox" data-l="10">Reviewed</label></div>
+<p class="key"><mark>Null space = all $x$ with $Ax=0$</mark>, spanned by the free-variable vectors. <mark>rank + nullity = number of columns.</mark></p>
+<div class="cols"><div>
+<ul>
+<li><b>Column space</b>: span of the columns. Does it contain $y$? Solve $Ax=y$.</li>
+<li><b>Row space</b>: span of the rows. Does it contain $y$? Solve $A^\top x=y$.</li>
+<li>$\mathrm{rank}(A^\top)=\mathrm{rank}(A)$.</li>
+</ul>
+<div class="mem"><b>Null space</b> $\mathcal N(A)=\{x: Ax=0\}$.<br>
+$$\mathrm{rank}(A)+\dim\mathcal N(A)=\text{number of columns}$$
+$\dim\mathcal N(A)$ = number of free variables. Only $x=0$ means a <b>trivial</b> null space.</div>
+<p>The null space is perpendicular to every row (row space $\perp$ null space). <b>Independence test = finding the null space</b>: nontrivial means dependent.</p>
+</div><div>
+<h3>Finding the null space</h3>
+<ol><li>Row-reduce $[A\,|\,0]$ to RREF.</li><li>Write leading variables in terms of free variables.</li><li>$x=x_{f_1}\,\mathbf a+x_{f_2}\,\mathbf b+\cdots$, so $\mathcal N(A)=\mathrm{span}\{\mathbf a,\mathbf b,\dots\}$.</li></ol>
+<div class="ex"><span class="t">Example (Exam 1 prep)</span> $E=\begin{bmatrix}2&4&6\\1&2&3\\4&8&12\end{bmatrix}$ reduces to $x_1+2x_2+3x_3=0$, so $\mathcal N(E)=\mathrm{span}\{[-2,1,0]^\top,[-3,0,1]^\top\}$.</div>
+<p>To test whether $z$ is in the null space, just check $Az=0$. Hand-found bases need not be orthogonal or match Python's.</p>
+<p><b>Friendship matrix</b> $F=[V^\top\ \ -U^\top]$: the intersection of two spans is $\mathcal N(F)$, and the friendship score is $\dim\mathcal N(F)$.</p>
+</div></div>
+</article>
+
+<!-- L11 -->
+<article class="lec" id="l11" style="--c:var(--u3)">
+<div class="lh"><h2><span class="k">L11</span> Eigendecomposition</h2><label class="chk"><input type="checkbox" data-l="11">Reviewed</label></div>
+<p class="key"><mark>$|A-\lambda I|=0$ gives the eigenvalues; the null space of $A-\lambda I$ gives the eigenvectors.</mark> Symmetric matrices give $A=V\Lambda V^\top$.</p>
+<div class="cols"><div>
+<div class="mem">$$Av=\lambda v,\qquad |A-\lambda I|=0,\qquad v\in\mathcal N(A-\lambda I)$$
+$AV=V\Lambda\ \Rightarrow\ \boxed{A=V\Lambda V^{-1}}$. Symmetric $A$: $\ \boxed{A=V\Lambda V^\top=\sum_i\lambda_iv_iv_i^\top}$ (spectral theorem).</div>
+<p>$|A|=0$ is equivalent to: a nontrivial null space, no unique solution, singular, no inverse, dependent columns.</p>
+<h3>Procedure</h3>
+<ol><li>Solve $\det(A-\lambda I)=0$ (2×2: $(a-\lambda)(d-\lambda)-bc=0$).</li><li>For each $\lambda$, row-reduce $A-\lambda I$ and write its null space.</li><li>Normalize each eigenvector; check $Av=\lambda v$.</li><li>Sort $\lambda$ largest first; eigenvectors are the <b>columns</b> of $V$ in the same order.</li><li>A repeated eigenvalue can give several eigenvectors (a larger null space).</li></ol>
+</div><div>
+<div class="ex"><span class="t">Example</span> $A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$: $(2-\lambda)^2-1=(\lambda-3)(\lambda-1)$, so $\lambda=3,1$. $v_3=\frac1{\sqrt2}[1,1]^\top$, $v_1=\frac1{\sqrt2}[-1,1]^\top$, $V=\frac1{\sqrt2}\begin{bmatrix}1&-1\\1&1\end{bmatrix}$, $\Lambda=\mathrm{diag}(3,1)$.</div>
+<p><b>Proof of $A=V\Lambda V^{-1}$:</b> $AV=[Av_1\ Av_2\ \cdots]=[\lambda_1v_1\ \lambda_2v_2\ \cdots]=V\Lambda$, then multiply by $V^{-1}$ on the right. If $V$ is orthonormal, $V^{-1}=V^\top$.</p>
+<p><b>Which basis?</b> Not square: SVD. Square but not symmetric: $V\Lambda V^{-1}$ (not orthonormal). Square and symmetric: $V\Lambda V^\top$ (orthonormal).</p>
+<div class="trap"><b>Trap:</b> the spectral sum only rebuilds $A$ with <b>normalized</b> eigenvectors. For a non-symmetric $A$, $V\Lambda V^\top\neq A$.</div>
+</div></div>
+</article>
+
+<!-- L12 -->
+<article class="lec" id="l12" style="--c:var(--u3)">
+<div class="lh"><h2><span class="k">L12</span> Orthonormal basis via SVD, matrix powers</h2><label class="chk"><input type="checkbox" data-l="12">Reviewed</label></div>
+<p class="key"><mark>SVD works for any matrix</mark>: eigen-decompose $A^\top A$ or $AA^\top$, take $\sigma=\sqrt\lambda$, and get the other side from $A$ itself. $A^n=V\Lambda^nV^{-1}$.</p>
+<div class="cols"><div>
+<ul>
+<li>$A^\top A$ and $AA^\top$ are <b>symmetric</b>, so their eigenvectors are orthonormal.</li>
+<li>Eigenvectors of $AA^\top$ span the <b>column space</b>. Eigenvectors of $A^\top A$ span the <b>row space</b>.</li>
+<li>Singular values $\sigma_i=\sqrt{\lambda_i}$. Both products share the <b>same non-zero eigenvalues</b>.</li>
+<li>If $A^\top A-\lambda I$ is the zero matrix (e.g. $A^\top A=25I$), any orthonormal basis works; use the standard basis.</li>
+</ul>
+<div class="mem">L12 notation: $\ A=V\Sigma U^\top=\sum_i\sigma_iv_iu_i^\top$, with $V$ = column space ($AA^\top$) and $U$ = row space ($A^\top A$).<br>
+Trick: $\ V=AU\Sigma^{-1}$, $\quad U^\top=\Sigma^{-1}V^\top A$</div>
+<p>Two bases span the same space if each can reach every vector of the other.</p>
+</div><div>
+<h3>Matrix powers ("brainwashing")</h3>
+<div class="mem">$A^n=V\Lambda^nV^{-1}$ (symmetric: $V\Lambda^nV^\top$), and $\mathrm{diag}(a,b)^n=\mathrm{diag}(a^n,b^n)$.<br>
+Non-square: $AA^\top=V\Sigma^2V^\top$, $\ AA^\top A=V\Sigma^3U^\top$.</div>
+<p>Repeated multiplication $B_n=A^nB_0$ turns every column toward the <b>dominant eigenvector</b> (the one with the largest $\lambda$).</p>
+<div class="ex"><span class="t">Example</span> $B=\begin{bmatrix}4&0\\3&0\\0&5\end{bmatrix}$: $B^\top B=25I$, so $U=I$ and $\Sigma=\mathrm{diag}(5,5)$. Then $V=BU\Sigma^{-1}=\begin{bmatrix}\frac45&0\\\frac35&0\\0&1\end{bmatrix}$.</div>
+</div></div>
+</article>
+
+<!-- L13 -->
+<article class="lec" id="l13" style="--c:var(--u3)">
+<div class="lh"><h2><span class="k">L13</span> Low-rank approximation and imputation</h2><label class="chk"><input type="checkbox" data-l="13">Reviewed</label></div>
+<p class="key"><mark>Keep only the big singular values</mark> to rebuild $A$ (low rank). To fill a missing entry: set it to 0, SVD, rank-1 rebuild, read the slot.</p>
+<div class="cols"><div>
+<div class="mem">Standard SVD: $\ A=U\Sigma V^\top=\sum_i\sigma_iu_iv_i^\top$, with $U$ from $AA^\top$ (column space) and $V$ from $A^\top A$ (row space).<br>
+$V^\top=\Sigma^{-1}U^\top A$, $\quad U=AV\Sigma^{-1}$, $\quad u_i=\frac1{\sigma_i}Av_i$<br>
+Rank-$k$: $\ \hat A_k=\sum_{i=1}^k\sigma_iu_iv_i^\top$</div>
+<p><b>Rule that never changes:</b> the matrix next to $A$ on the left holds column-space vectors; the transposed one on the right holds row-space vectors.</p>
+<p>Eigenvector types: <b>trivial</b> ($\lambda=0$, removing it is exact), <b>almost trivial</b> ($\lambda\approx0$), <b>core</b> (about 95% of the matrix), <b>dominant</b> (largest $\lambda$).</p>
+<h3>Fast SVD by hand</h3>
+<ol><li>Form the <b>smaller</b> of $A^\top A$ and $AA^\top$.</li><li>Find its eigenvalues and sort them; $\sigma_i=\sqrt{\lambda_i}$.</li><li>Find and normalize its eigenvectors.</li><li>Get the other side with the trick (this keeps the signs consistent).</li><li>Check $U\Sigma V^\top=A$.</li></ol>
+</div><div>
+<div class="ex"><span class="t">Example</span> $A=\begin{bmatrix}3&2&2\\2&3&-2\end{bmatrix}$: $AA^\top=\begin{bmatrix}17&8\\8&17\end{bmatrix}$, so $\lambda=25,9$ and $\sigma=5,3$. $U=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix}$. $V^\top=\Sigma^{-1}U^\top A=\begin{bmatrix}\frac1{\sqrt2}&\frac1{\sqrt2}&0\\\frac1{3\sqrt2}&-\frac1{3\sqrt2}&\frac4{3\sqrt2}\end{bmatrix}$.</div>
+<h3>Missing entry (imputation)</h3>
+<ol><li>Set the missing entry to 0.</li><li>Compute the SVD.</li><li>Keep only the core (often rank 1): $\sigma_1u_1v_1^\top$.</li><li>Read the reconstructed value in the missing slot.</li></ol>
+<div class="ex"><span class="t">Exam 2 prep</span> $J=\begin{bmatrix}1&?\\1&1\\0&1\end{bmatrix}$ with ? = 0: $J^\top J=\begin{bmatrix}2&1\\1&2\end{bmatrix}$, $\lambda=3,1$, $v_1=\frac1{\sqrt2}[1,1]^\top$, $u_1=\frac1{\sqrt6}[1,2,1]^\top$. Then $\sigma_1u_1v_1^\top=\frac12\begin{bmatrix}1&1\\2&2\\1&1\end{bmatrix}$, so <b>? ≈ 1/2</b>.</div>
+<p>Error ("ignorance"): $\dfrac{\|A-\hat A\|_F}{\|A\|_F}$. More missing entries means more error.</p>
+</div></div>
+</article>
+
+<!-- L14 -->
+<article class="lec" id="l14" style="--c:var(--u4)">
+<div class="lh"><h2><span class="k">L14</span> Derivatives (manipulation and decisions)</h2><label class="chk"><input type="checkbox" data-l="14">Reviewed</label></div>
+<p class="key"><mark>The sign of the derivative tells you which way to move the input.</mark> Master the 7 rules, especially the chain rule.</p>
+<div class="cols"><div>
+<p>The sign of a derivative says whether increasing the input raises (+) or lowers (−) the output. Its size says how fast.</p>
+<h3>The 7 rules</h3>
+<div class="mem"><ol>
+<li>Constant: $\frac{d}{dx}c=0$ (other variables count as constants).</li>
+<li>Power: $\frac{d}{dx}x^n=nx^{n-1}$.</li>
+<li>Sum: differentiate term by term.</li>
+<li>Product: $(ab)'=a'b+ab'$.</li>
+<li>Exponential: $\frac{d}{dx}e^x=e^x$; $\ \frac{d}{dx}e^{kx}=ke^{kx}$; $\ \frac{d}{dx}a^x=a^x\ln a$.</li>
+<li>Log: $\frac{d}{dx}\ln x=\frac1x$; $\ \log_bx=\frac{\ln x}{\ln b}$; $\ \frac{d}{dx}\log_bx=\frac{1}{x\ln b}$.</li>
+<li>Chain: $\frac{df}{dx}=\frac{df}{dg}\frac{dg}{dx}$.</li>
+</ol></div>
+<p>Log tricks: $\ln(x^n)=n\ln x$, $\ln(ab)=\ln a+\ln b$. Quotients: rewrite as a negative power. <b><code>log</code> with no base means $\ln$.</b></p>
+</div><div>
+<div class="ex"><span class="t">Examples</span>
+$\frac{d}{dx}(2x-1)^4=8(2x-1)^3$<br>
+$\frac{d}{dx}\sqrt{x^2+1}=\frac{x}{\sqrt{x^2+1}}$<br>
+$\frac{d}{dx}(3x^2+5)e^{-x}=(-3x^2+6x-5)e^{-x}$<br>
+$\frac{d}{dx}\ln\sqrt{1+x^2}=\frac{x}{1+x^2}$<br>
+$\frac{d}{dx}[\log_3(2x^2)-2xe^{3x}]=\frac{2}{x\ln3}-2e^{3x}-6xe^{3x}$</div>
+<p><b>Using it to optimize:</b> if the derivative is positive, increase $x$ to increase $f$; if negative, decrease $x$. Step until the derivative is 0.</p>
+<div class="trap"><b>Trap:</b> differentiate first, then plug in the point.</div>
+</div></div>
+</article>
+
+<!-- L15 -->
+<article class="lec" id="l15" style="--c:var(--u4)">
+<div class="lh"><h2><span class="k">L15</span> Gradients of multivariate functions</h2><label class="chk"><input type="checkbox" data-l="15">Reviewed</label></div>
+<p class="key"><mark>The gradient has one partial derivative per input</mark>, each taken with the other variables held constant. Positive means increasing that input raises $f$.</p>
+<div class="cols"><div>
+<div class="mem">$$\nabla f(x)=\begin{bmatrix}\partial f/\partial x_1\\\vdots\\\partial f/\partial x_n\end{bmatrix}$$ It has the same size as the input. For each partial, treat all other variables as constants.</div>
+<p>Sum: move the derivative inside, $\frac{d}{dx}\sum_i\alpha_ix=\sum_i\alpha_i$.</p>
+<div class="ex"><span class="t">Examples</span>
+$f=4x^2+2xy+y^2$: $\ \nabla f=[8x+2y,\ 2x+2y]^\top$<br>
+$f=e^{xz}y^2$: $\ \nabla f=[zy^2e^{xz},\ 2ye^{xz},\ xy^2e^{xz}]^\top$<br>
+$f=\log_3(xy+z^2)$: $\ \nabla f=\frac{1}{(xy+z^2)\ln3}[y,\ x,\ 2z]^\top$</div>
+</div><div>
+<div class="mem">$\nabla\|x\|_2=\dfrac{x}{\|x\|_2}$ (the normalized $x$). $\quad\nabla\|x\|_1=\mathrm{sign}(x)$ (undefined at 0 in L15; L16 uses sign(0)=0).<br>
+MSE: $\ \nabla_w\frac1n\sum_i(w^\top x_i-y_i)^2=\frac2n\sum_i(w^\top x_i-y_i)x_i$<br>
+Logistic: $\ \frac{d}{dw}\frac{1}{1+e^{-w^\top x}}=\frac{e^{-w^\top x}}{(1+e^{-w^\top x})^2}x$</div>
+<p><b>Decisions:</b> evaluate $\nabla f$ at the current point. A positive entry means increasing that input raises $f$. Example: revenue $\nabla R(1,1)=[5,6]^\top$, so raise both price and ads.</p>
+</div></div>
+</article>
+
+<!-- L16 -->
+<article class="lec" id="l16" style="--c:var(--u4)">
+<div class="lh"><h2><span class="k">L16</span> Matrix calculus</h2><label class="chk"><input type="checkbox" data-l="16">Reviewed</label></div>
+<p class="key"><mark>$\nabla(y^\top x)=y$ and $\nabla(x^\top Ax)=(A+A^\top)x$</mark>. When unsure, multiply out and differentiate entry by entry.</p>
+<p><b>Slow method:</b> multiply everything out into a scalar, take each partial, then spot the matrix pattern. <b>Fast method:</b> the table below. Gradients are column vectors shaped like the variable.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>$f$</th><th>Gradient</th><th>$f$</th><th>Gradient</th></tr></thead>
+<tbody>
+<tr><td>$y^\top x$ or $x^\top y$</td><td>$y$</td><td>$\|x\|_2$</td><td>$x/\|x\|_2$</td></tr>
+<tr><td>$x^\top\mathbb 1$</td><td>$\mathbb 1$</td><td>$\|x\|_2^2=x^\top x$</td><td>$2x$</td></tr>
+<tr><td>$x^\top Ax$</td><td>$(A+A^\top)x$</td><td>$\|x\|_1$</td><td>$\mathrm{sign}(x)$</td></tr>
+<tr><td>$x^\top Ax$, $A$ symmetric</td><td>$2Ax$</td><td>$\|Az\|_1$</td><td>$A^\top\mathrm{sign}(Az)$</td></tr>
+<tr><td>$e^{-x^\top Ax}$</td><td>$-e^{-x^\top Ax}(A+A^\top)x$</td><td>$\ln(\beta^\top z)$</td><td>$\beta/(\beta^\top z)$</td></tr>
+<tr><td>$\mathrm{ReLU}(w^\top x)$ w.r.t. $w$</td><td>$\mathbb 1_{(w^\top x>0)}\,x$</td><td>$\sigma(x)=\frac1{1+e^{-x}}$</td><td>$\sigma(x)(1-\sigma(x))$</td></tr>
+<tr><td>$\frac12\sum_i(w^\top x_i-y_i)^2$</td><td>$\sum_i(w^\top x_i-y_i)x_i$</td><td>$(Aw-y)^\top(Aw-y)$</td><td>$2A^\top(Aw-y)$</td></tr>
+</tbody></table></div>
+<div class="cols"><div>
+<h3>MLE log tricks</h3>
+<p>$\ln\prod_ix_i=\sum_i\ln x_i$, power to the front, $\ln e=1$.</p>
+<div class="mem">Gaussian MLE: $\ \frac{d}{d\mu}=\frac1{\sigma^2}\sum_i(x_i-\mu)$<br>
+Exponential MLE: $\ f(\lambda)=n\ln\lambda-\lambda\sum x_i$, so $f'=\frac n\lambda-\sum x_i$<br>
+Uniform MLE: $\ f=-n\log(b-a)$, so $\nabla_{[a,b]}=\big[\frac{n}{b-a},\ -\frac{n}{b-a}\big]^\top$</div>
+</div><div>
+<h3>PCA objective (flagged: "95% chance")</h3>
+<div class="mem">$f(x)=x^\top Ax-\lambda(x^\top x-1)$, so $\nabla f=(A+A^\top)x-2\lambda x=0$, which gives $Qx=\lambda x$ with $Q=\tfrac12(A+A^\top)$.<br>
+That is an <b>eigenvector equation</b>. The largest eigenvalue's eigenvector maximizes $f$.</div>
+<div class="ex"><span class="t">Exam 2 prep</span> $f=x^\top Ax-y^\top x$, $A=\begin{bmatrix}2&1\\1&5\end{bmatrix}$, $y=[3,2]^\top$: $\nabla f=2Ax-y$, so at $z=[0,1]^\top$ it is $[2,10]^\top-[3,2]^\top=[-1,8]^\top$.</div>
+</div></div>
+</article>
+
+<!-- L17 -->
+<article class="lec" id="l17" style="--c:var(--u4)">
+<div class="lh"><h2><span class="k">L17</span> Optimization: closed form and gradient descent</h2><label class="chk"><input type="checkbox" data-l="17">Reviewed</label></div>
+<p class="key"><mark>Optimum where the gradient is 0</mark> (closed form). Otherwise step downhill: <mark>$x\leftarrow x-\eta\nabla f$</mark>.</p>
+<div class="cols"><div>
+<p>$\min_xf(x)$ asks which $x$ gives the smallest $f$; the answer is $x^*=\arg\min_xf(x)$. Maximizing $f$ is the same as minimizing $-f$. $\|x\|$ with no subscript means $L_2$.</p>
+<div class="mem"><b>At a min or max, the derivative is 0.</b> Closed form: set $\nabla f=0$ and solve (use RREF for a linear system).</div>
+<div class="ex"><span class="t">Examples</span>
+$\min\ x^2+y^2-6x-4y+13$: $(3,2)$<br>
+$\min\ x^\top Ax-b^\top x$ ($A$ symmetric): $2Ax=b$<br>
+$\max\ -\tfrac12x^\top Qx+c^\top x+d$: $Qx=c$<br>
+$\min\ \|x-c\|^2$: $x=c$</div>
+</div><div>
+<h3>Gradient descent</h3>
+<div class="mem">$$x_{\text{next}}=x_{\text{now}}-\eta\,\nabla f(x_{\text{now}})$$ Here $\eta$ is the step size (learning rate). Use GD when $f'=0$ has no closed form, e.g. $-e^{-x}+2x=0$.</div>
+<div class="ex"><span class="t">Example</span> $f=x^2$, $x_0=2$, $\eta=0.2$: $2\to1.2\to0.72\to0.432$. With $\eta=1$: $2\to-2$ (overshoots).</div>
+<div class="ex"><span class="t">2D example</span> $f=5\alpha^2+6\alpha\beta-16\alpha+3\beta^2-12\beta+14$, $\nabla f=[10\alpha+6\beta-16,\ 6\alpha+6\beta-12]^\top$. From $(1,2)$ with $\eta=0.2$: $(1,2)-0.2(6,6)=(-0.2,0.8)$. Optimum $(1,1)$.</div>
+<div class="mem">MSE matrix form: $\ \frac1n\|Xw-y\|^2$, gradient $\ \frac2nX^\top(Xw-y)$</div>
+</div></div>
+</article>
+
+<!-- L18 -->
+<article class="lec" id="l18" style="--c:var(--u4)">
+<div class="lh"><h2><span class="k">L18</span> Modeling and regression</h2><label class="chk"><input type="checkbox" data-l="18">Reviewed</label></div>
+<p class="key">Regression = choose basis functions $\phi$, then solve <mark>$w=(\Phi^\top\Phi)^{-1}\Phi^\top y$</mark> or run gradient descent on the MSE.</p>
+<div class="cols"><div>
+<p>Goal: $\min_f\frac1n\sum_i(f(x_i)-y_i)^2$ (MSE). Assume $f(x)=\sum_jw_j\phi_j(x)=\phi(x)^\top w$, where the basis functions $\phi_j$ are chosen in advance.</p>
+<ul><li>Linear: $\phi(x)=[x,\ 1]^\top$, so $f=w_1x+w_2$.</li><li>Quadratic: $\phi(x)=[x^2,\ x,\ 1]^\top$.</li></ul>
+<div class="mem">$\Phi=\begin{bmatrix}\phi(x_1)^\top\\\vdots\\\phi(x_n)^\top\end{bmatrix}$, $\quad\nabla\mathcal L=\frac2n\Phi^\top(\Phi w-y)$<br>
+Closed form: $\ \Phi w=y\Rightarrow\Phi^\top\Phi w=\Phi^\top y\Rightarrow\boxed{w=(\Phi^\top\Phi)^{-1}\Phi^\top y}$</div>
+<p>Report the MSE at the final $w$.</p>
+</div><div>
+<div class="ex"><span class="t">Example</span> Points $(1,0),(2,1),(2,2)$: $\Phi=\begin{bmatrix}1&1\\2&1\\2&1\end{bmatrix}$, $\Phi^\top\Phi=\begin{bmatrix}9&5\\5&3\end{bmatrix}$, $(\Phi^\top\Phi)^{-1}=\frac12\begin{bmatrix}3&-5\\-5&9\end{bmatrix}$, $\Phi^\top y=[5,3]^\top$, so $w=[1.5,-1.5]^\top$ and $f(x)=1.5x-1.5$.</div>
+<div class="trap"><b>Trap:</b> if the loss goes <b>up</b> during GD, the step size is too big (it diverges). Shrink $\eta$.</div>
+<div class="trap"><b>Trap:</b> $(\Phi^\top\Phi)^{-1}$ must exist. Duplicate rows in a polynomial $\Phi$ can make it singular.</div>
+</div></div>
+</article>
+
+<!-- L19 -->
+<article class="lec" id="l19" style="--c:var(--u5)">
+<div class="lh"><h2><span class="k">L19</span> Probability and integration</h2><label class="chk"><input type="checkbox" data-l="19">Reviewed</label></div>
+<div class="key list"><ul>
+<li>For a continuous variable, <mark>probability = area under $p(x)$</mark>, found by integrating: $\int_a^bp(x)\,dx=F(b)-F(a)$.</li>
+<li><mark>Any single value has probability 0</mark>; the whole distribution has area 1.</li>
+<li><mark>Conditional = joint ÷ marginal</mark>: $p(x|y)=\frac{p(x,y)}{p(y)}$. Knowing $y$ shrinks the world to the $y$ row.</li>
+<li><mark>Bayes flips the condition</mark>: $p(x|y)=\frac{p(y|x)p(x)}{p(y)}$, where the bottom is the sum of all joints.</li>
+</ul></div>
+<div class="vizrow">
+<figure class="viz" data-viz="area"><figcaption><b>Probability is area.</b> With $p(x)=0.5x$ on $[0,2]$: $P(0\le X\le1)=\frac14x^2\big|_0^1=\frac14$ (dark). The whole triangle has area 1. A single point, like $X=1$, is a line with no area, so $P(X=1)=0$.</figcaption></figure>
+<figure class="viz" data-viz="venn"><figcaption><b>The "or" rule.</b> Adding $P(A)+P(B)$ counts the overlap twice, so subtract it once. If $A$ and $B$ can't happen together (mutually exclusive), the overlap is 0 and you just add.</figcaption></figure>
+</div>
+<div class="cols"><div>
+<div class="mem">Mutually exclusive: $P(A\cup B)=P(A)+P(B)$. General: $P(A\cup B)=P(A)+P(B)-P(A\cap B)$. All outcomes sum to 1.<br>
+Continuous: $P(a\le X\le b)=\int_a^bp(x)\,dx=F(b)-F(a)$ with $F'=p$.</div>
+<h3>Integration rules</h3>
+<p>$\int x^ndx=\frac{x^{n+1}}{n+1}+C$ ($n\neq-1$). $\ \int\frac1xdx=\ln|x|+C$. $\ \int e^xdx=e^x+C$. $\ \int a^xdx=\frac{a^x}{\ln a}+C$. Reverse chain rule: $\int6xe^{3x^2+1}dx=e^{3x^2+1}+C$. <mark>Always check $F'=f$.</mark></p>
+<div class="ex"><span class="t">Examples</span> $\int_1^23x^2dx=8-1=7$. $\ \int_0^1(x^5+x^3)dx=\frac16+\frac14=\frac5{12}$. $\ \int_0^\infty e^{-\theta y}dy=\frac1\theta$.</div>
+</div><div>
+<div class="mem">Joint $p(x,y)$ means "and". Marginal: $\ p(x)=\sum_yp(x,y)$ or $\int p(x,y)\,dy$.<br>
+Conditional: $\ p(x|y)=\dfrac{p(x,y)}{p(y)}$. $\quad$Independent: $\ p(x,y)=p(x)p(y)$.<br>
+Bayes: $\ p(x|y)=\dfrac{p(y|x)\,p(x)}{p(y)}$, with $p(y)=\sum_xp(y|x)p(x)$.</div>
+<p><b>IID</b>: samples are independent and come from the same distribution.</p>
+</div></div>
+<h3>Reading a joint table</h3>
+<div class="cols"><div>
+<div class="scroll"><table class="jt">
+<thead><tr><th></th><th>good date</th><th>bad date</th><th>row sum $p(y)$</th></tr></thead>
+<tbody>
+<tr><th>talk about ex</th><td>0</td><td>0.2</td><td class="sum">0.2</td></tr>
+<tr><th>talk about food</th><td class="hit">0.5</td><td class="hit">0.1</td><td class="sum hit">0.6</td></tr>
+<tr><th>talk about travel</th><td>0.1</td><td>0.1</td><td class="sum">0.2</td></tr>
+<tr><th>column sum $p(x)$</th><td class="sum">0.6</td><td class="sum">0.4</td><td class="sum">1</td></tr>
+</tbody></table></div>
+</div><div>
+<ul>
+<li><b>Joint</b>: read one cell. $p(\text{bad},\text{ex})=0.2$.</li>
+<li><b>Marginal</b>: add up a row or a column. $p(\text{bad})=0.2+0.1+0.1=0.4$.</li>
+<li><b>Conditional</b>: keep only the given row (yellow) and divide by its total. $p(\text{good}|\text{food})=\frac{0.5}{0.6}\approx0.83$.</li>
+<li>$p(\text{bad}|\text{ex})=\frac{0.2}{0.2}=1$: talking about your ex is a guaranteed bad date.</li>
+</ul>
+</div></div>
+<div class="vizrow">
+<figure class="viz" data-viz="bayes"><figcaption><b>Bayes as a tree.</b> Multiply along each branch to get the joint (prior × likelihood). Add the branches that end in "rash" to get $p(r)=0.167$. The posterior is one branch divided by that total: $p(f|r)=\frac{0.072}{0.167}\approx0.43$. Most people with a rash still have the flu, even though measles causes rash far more often.</figcaption></figure>
+</div>
+</article>
+
+<!-- L20 -->
+<article class="lec" id="l20" style="--c:var(--u5)">
+<div class="lh"><h2><span class="k">L20</span> Expectation, variance, covariance, correlation</h2><label class="chk"><input type="checkbox" data-l="20">Reviewed</label></div>
+<div class="key list"><ul>
+<li><mark>Expectation is a probability-weighted average</mark>, the balance point of the distribution.</li>
+<li><mark>Variance is the average squared distance from the mean</mark>; $\sigma=\sqrt{Var}$ undoes the square. Use $\frac1n$ for a population and $\frac1{n-1}$ for a sample.</li>
+<li><mark>Covariance only tells the direction</mark> (+, −, ≈0). Its size depends on the units.</li>
+<li><mark>Correlation is covariance rescaled to $[-1,1]$</mark>, so it measures strength. It does not prove causation.</li>
+</ul></div>
+<div class="vizrow">
+<figure class="viz" data-viz="balance"><figcaption><b>Expectation = balance point.</b> With $p(1)=0.2$, $p(2)=0.3$, $p(3)=0.5$: $\mathbb E[X]=0.2(1)+0.3(2)+0.5(3)=2.3$. The heavier bar at 3 pulls the balance point right of 2.</figcaption></figure>
+<figure class="viz" data-viz="spread"><figcaption><b>Variance = spread.</b> The lines show each point's deviation from the mean: green above, red below. Deviations always add to 0, which is why we square them. Same shape, 10× wider, so the variance is $10^2=100$× bigger (2 vs 200).</figcaption></figure>
+</div>
+<div class="cols"><div>
+<div class="mem">$\mathbb E[X]=\sum_ix_ip(x_i)$ or $\int x\,p(x)\,dx$; for a sample, $\bar x=\frac1n\sum x_i$. $\quad\mathbb E[f(X)]=\int f(x)p(x)\,dx$<br>
+$Var[X]=\mathbb E[(X-\mu)^2]$: population $\frac1n\sum(x_i-\bar x)^2$, sample $\frac1{n-1}\sum(x_i-\bar x)^2$. $\quad\sigma=\sqrt{Var}$</div>
+<div class="ex"><span class="t">Example</span> $x=[1,2,2,3]$: $\mu=2$, $\sigma^2=\frac14(1+0+0+1)=\frac12$, $\sigma=\frac1{\sqrt2}$.</div>
+<p class="note">Handy, not on the slides: $\mathbb E[aX+b]=a\mathbb E[X]+b$, $\ Var[aX+b]=a^2Var[X]$, $\ Var[X]=\mathbb E[X^2]-\mathbb E[X]^2$.</p>
+</div><div>
+<div class="mem">$Cov[X,Y]=\frac1n\sum_i(x_i-\bar x)(y_i-\bar y)$ (or $\frac1{n-1}$), and $Var[X]=Cov[X,X]$.<br>
+$$\rho=Corr(X,Y)=\frac{Cov[X,Y]}{\sqrt{Var[X]\,Var[Y]}}=\frac{Cov}{\sigma_x\sigma_y},\qquad-1\le\rho\le1$$</div>
+<p>Covariance matrix: variances on the diagonal, covariances off it (symmetric).</p>
+</div></div>
+<div class="vizrow">
+<figure class="viz" data-viz="cov"><figcaption><b>Why the sign of covariance works.</b> The dashed lines are the means. In the yellow (+) quadrants, $(x_i-\bar x)(y_i-\bar y)$ is <b>positive</b> (both above or both below average); in the grey (−) ones it is negative. Mostly yellow: Cov &gt; 0. Mostly grey: Cov &lt; 0. Spread evenly: the products cancel and Cov ≈ 0.</figcaption></figure>
+<figure class="viz" data-viz="corr"><figcaption><b>Reading ρ.</b> ±1 means the points lie exactly on a line, 0 means no linear relationship, and values in between show how tightly they cluster. Multiplying $X$ by 100 makes the covariance 100× bigger but leaves ρ unchanged.</figcaption></figure>
+</div>
+<div class="cols"><div>
+<div class="ex"><span class="t">Example</span> $x=[1,1,2]$, $y=[2,2,3]$: $Cov=\frac29$, $Var_x=Var_y=\frac29$, so $\rho=\frac{2/9}{2/9}=1$ (since $y=x+1$, a perfect line).</div>
+</div><div>
+<div class="trap"><b>Trap:</b> correlation is not causation. Look for a confounding factor (hot weather drives both ice cream sales and drownings).</div>
+<div class="trap"><b>Trap:</b> use the same $\frac1n$ or $\frac1{n-1}$ on the top and bottom of ρ; then it cancels.</div>
+</div></div>
+</article>
+
+<!-- L21 -->
+<article class="lec" id="l21" style="--c:var(--u5)">
+<div class="lh"><h2><span class="k">L21</span> Common distributions</h2><label class="chk"><input type="checkbox" data-l="21">Reviewed</label></div>
+<div class="key list"><ul>
+<li>Recipe: <mark>recognize the situation → pick the $p(x)$ → estimate $\theta$ from the data</mark>. A histogram is a picture, not a $p(x)$.</li>
+<li><mark>Discrete gives bars</mark> (probabilities that add to 1). <mark>Continuous gives a curve</mark> (area = 1; probability = area).</li>
+<li><mark>Poisson θ = mean count. Exponential θ = 1 / mean time.</mark> Don't swap them.</li>
+<li>Uniform has no θ. Bernoulli, Poisson, and exponential have one. Gaussian has two ($\mu,\sigma$).</li>
+</ul></div>
+<h3>What each one looks like</h3>
+<div class="dgrid">
+<figure class="viz" data-viz="bern"><figcaption><b>Bernoulli</b>: $\theta^x(1-\theta)^{1-x}$. Two outcomes. $\theta$ = share of 1s (40 good of 100 interviews gives 0.4).</figcaption></figure>
+<figure class="viz" data-viz="cat"><figcaption><b>Categorical</b>: $\prod\theta_i^{x_i}$ with one-hot $x$. Bar heights are the $\theta_i$ and sum to 1.</figcaption></figure>
+<figure class="viz" data-viz="dunif"><figcaption><b>Discrete uniform</b>: $\frac1d$. Every outcome the same height (a fair die).</figcaption></figure>
+<figure class="viz" data-viz="cunif"><figcaption><b>Continuous uniform</b>: $\frac1{b-a}$ on $[a,b]$. A flat box whose area is 1.</figcaption></figure>
+<figure class="viz" data-viz="pois"><figcaption><b>Poisson</b>: $\frac{\theta^xe^{-\theta}}{x!}$. Counts of events; peaks near the average $\theta$, then rare counts fade out.</figcaption></figure>
+<figure class="viz" data-viz="expo"><figcaption><b>Exponential</b>: $\theta e^{-\theta x}$. Waiting times; short waits are most likely. The red tail is $P(X>a)=e^{-\theta a}$.</figcaption></figure>
+<figure class="viz" data-viz="gaus"><figcaption><b>Gaussian</b>: symmetric bell. $\mu$ sets the center, $\sigma$ the width.</figcaption></figure>
+</div>
+<div class="vizrow"><figure class="viz" data-viz="normal"><figcaption><b>The 68–95 rule.</b> About 68% of a Gaussian lies within $\mu\pm\sigma$ (dark). Adding the two light bands, about 13.5% each, gives 95% within $\mu\pm2\sigma$.</figcaption></figure></div>
+<h3>Which distribution? Ask these in order</h3>
+<div class="flow">
+<div><b>Exactly two outcomes?</b>Bernoulli, $\theta$ = fraction of 1s.</div>
+<div><b>One of several categories, with frequencies?</b>Categorical, $\theta_i$ = fraction in each.</div>
+<div><b>Every outcome equally likely?</b>Uniform: $\frac1d$ (discrete) or $\frac1{b-a}$ (continuous).</div>
+<div><b>"How many times in an interval?"</b>Poisson, $\theta$ = average count.</div>
+<div><b>"How long until…?"</b>Exponential, $\theta=\frac1{\text{average time}}$.</div>
+<div><b>Bell shape, given mean and SD?</b>Gaussian, $\mu=\bar x$, $\sigma^2=\frac1n\sum(x_i-\bar x)^2$.</div>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Distribution</th><th>$p(x)$</th><th>Parameter from data</th><th>Use when</th></tr></thead>
+<tbody>
+<tr><td><b>Bernoulli</b> (discrete, 0/1)</td><td>$\theta^x(1-\theta)^{1-x}$</td><td>$\theta=\frac{\#\text{ of 1s}}{\text{total}}$ (mean $\theta$)</td><td>exactly two outcomes</td></tr>
+<tr><td><b>Categorical</b> (one-hot $x$)</td><td>$\prod_{i=1}^K\theta_i^{x_i}$</td><td>$\theta_i$ = fraction in class $i$, $\sum\theta_i=1$</td><td>one of more than 2 categories</td></tr>
+<tr><td><b>Discrete uniform</b></td><td>$\frac1d$</td><td>none ($d$ = number of outcomes)</td><td>all outcomes equally likely (die: $\frac16$)</td></tr>
+<tr><td><b>Continuous uniform</b></td><td>$\frac{1}{b-a}$ on $[a,b]$, 0 elsewhere</td><td>none ($a$, $b$)</td><td>any value in an interval equally likely</td></tr>
+<tr><td><b>Poisson</b> (counts 0, 1, 2, …)</td><td>$\frac{\theta^xe^{-\theta}}{x!}$</td><td>$\theta=$ average count ($\mathbb E[X]=\theta$)</td><td>number of events in a fixed interval</td></tr>
+<tr><td><b>Exponential</b> ($x\ge0$)</td><td>$\theta e^{-\theta x}$</td><td>$\theta=\frac1{\text{average}}$ (mean $\frac1\theta$)</td><td>waiting time or duration</td></tr>
+<tr><td><b>Gaussian</b></td><td>$\frac1{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$</td><td>$\mu=\bar x$, $\sigma^2=\frac1n\sum(x_i-\bar x)^2$</td><td>bell curve around a mean</td></tr>
+</tbody></table></div>
+<div class="cols"><div>
+<div class="ex"><span class="t">Poisson</span> Average 4 new people a month: $P(20)=\frac{4^{20}e^{-4}}{20!}$, far out in the right tail of the bar chart above. Average 10 texts an hour: $P(8)=\frac{10^8e^{-10}}{8!}$. Leave answers like this.</div>
+<div class="ex"><span class="t">Uniform</span> Second hand between 0 and 10: $\int_0^{10}\frac1{60}dx=\frac16$.</div>
+</div><div>
+<div class="ex"><span class="t">Exponential</span> Average load time 0.5 s, so $\theta=2$. $P(X>2)=\int_2^\infty2e^{-2x}dx=e^{-4}\approx0.018$.</div>
+<p class="note">Handy, not on the slides: $\int_a^\infty\theta e^{-\theta x}dx=e^{-\theta a}$, so $P(X\le a)=1-e^{-\theta a}$.</p>
+<div class="trap"><b>Trap:</b> Poisson counts whole events and $\theta$ is the mean. Exponential measures continuous time and $\theta$ is 1/mean.</div>
+</div></div>
+</article>
+
+</div>
+</section>
+
+<section class="band paper" id="types">
+<div class="wrap">
+<h2>Question types from the two exam-prep decks, and how to answer them</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>If you see…</th><th>Do this</th></tr></thead>
+<tbody>
+<tr><td>A combination of norms, traces, inner products</td><td>Compute each piece separately. $\mathrm{Tr}(ab^\top)=a^\top b$; $\langle A,A\rangle=\|A\|_F^2$.</td></tr>
+<tr><td>A determinant with a "?" entry</td><td>If the matrix is triangular, the "?" doesn't matter: multiply the diagonal.</td></tr>
+<tr><td>$|2BA^\top|$, $|(MN)^{-1}|$, $|G^{-1}|$</td><td>Use the properties: $c^n$, product, transpose, reciprocal, block triangular.</td></tr>
+<tr><td>Find $A^{-1}$</td><td>2×2: the shortcut. Larger: $[A|I]\to[I|A^{-1}]$. Diagonal or block diagonal: invert each piece.</td></tr>
+<tr><td>Solve $Ax=b$</td><td>RREF of $[A|b]$, or $x=A^{-1}b$. Upper triangular: back-substitute.</td></tr>
+<tr><td>Leading or free variables, solution type</td><td>Count pivots in the REF; write leading variables in terms of free ones.</td></tr>
+<tr><td>"Do the columns span $\varphi$?"</td><td>Is $[A|\varphi]$ consistent? A row $[0\cdots0|c\neq0]$ means no.</td></tr>
+<tr><td>Rank, redundant vectors</td><td>rank = pivots; redundant = number of columns − rank.</td></tr>
+<tr><td>Define dependence; are the columns dependent?</td><td>State the definition (not all zero). Solve $A\alpha=0$; only $\alpha=0$ means independent.</td></tr>
+<tr><td>Null space, "in plain English"</td><td>All $x$ with $Ax=0$; it is the span of the free-variable vectors from RREF.</td></tr>
+<tr><td>Project $c$ onto $d$; error</td><td>$\hat d$, then $\alpha=c^\top\hat d$, then $\alpha\hat d$, then $\|c-\alpha\hat d\|_2$. Onto orthonormal columns $Q$: $QQ^\top\gamma$.</td></tr>
+<tr><td>Rotation matrix</td><td>Clockwise by $\theta$: $\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix}$.</td></tr>
+<tr><td>Eigendecomposition or orthonormal basis</td><td>$\det(A-\lambda I)=0$, null spaces, normalize, sort. Symmetric: $A=V\Lambda V^\top$.</td></tr>
+<tr><td>Prove $A=V\Lambda V^{-1}$ or state the spectral theorem</td><td>$AV=V\Lambda$. Symmetric $A=\sum\lambda_iv_iv_i^\top$ with orthonormal $v_i$.</td></tr>
+<tr><td>Missing entry</td><td>Fill with 0, SVD, rank-1 $\sigma_1u_1v_1^\top$, read the entry.</td></tr>
+<tr><td>Gradient at a point; which input to increase</td><td>Table identities plus the chain and product rules, then plug in. + increase, − decrease, 0 leave alone.</td></tr>
+<tr><td>Optimize</td><td>Set $\nabla f=0$ and solve, or do one or two GD steps by hand.</td></tr>
+<tr><td>Probability table or Bayes</td><td>Marginal = row or column sum; conditional = cell / marginal; Bayes = joint / marginal.</td></tr>
+<tr><td>Word problem about a distribution</td><td>Recognize it from the L21 table, estimate $\theta$, write $p(x)$, integrate or plug in.</td></tr>
+</tbody></table></div>
+<h3>Values to know without a calculator</h3>
+<p>$\sin,\cos$ of $0,\frac\pi6,\frac\pi4,\frac\pi3,\frac\pi2$: $\sin=0,\frac12,\frac{\sqrt2}2,\frac{\sqrt3}2,1$ and $\cos=1,\frac{\sqrt3}2,\frac{\sqrt2}2,\frac12,0$. $\ e^0=1$, $\ln1=0$, $\ln e=1$, $e\approx2.718$. $3!=6$, $4!=24$, $5!=120$. Squares to $20^2=400$; Pythagorean triples 3-4-5, 5-12-13, 8-15-17.</p>
+<footer><p>Built from the course's Lecture 1–21 slides and the Exam 1 and Exam 2 prep decks. Two slide errors are corrected here: on the L12 slide, $\begin{bmatrix}3&0\\4&0\\0&5\end{bmatrix}$ should have $\Sigma=\mathrm{diag}(5,5)$, not $\mathrm{diag}(5,3)$. On Exam 1 Prep A Q13, the correct answer is $x=[2,-3,0]^\top+x_3[2,-7,1]^\top$. Lines marked "not on the slides" are standard results, added for convenience.</p></footer>
+</div>
+</section>
+</main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const units=[
+ {n:"Linear algebra basics",c:"--u1",l:[[1,"Vectors and norms"],[2,"Matrix operations"],[3,"Gaussian elimination"],[4,"Solution types"],[5,"Transformations"],[6,"Determinant and inverse"],[7,"Span, rank, dependence"]]},
+ {n:"Geometry and spaces",c:"--u2",l:[[8,"Projection and error"],[9,"Orthogonality"],[10,"Row, column, null spaces"]]},
+ {n:"Decompositions",c:"--u3",l:[[11,"Eigendecomposition"],[12,"SVD and powers"],[13,"Low-rank approximation"]]},
+ {n:"Calculus and optimization",c:"--u4",l:[[14,"Derivatives"],[15,"Gradients"],[16,"Matrix calculus"],[17,"Optimization and GD"],[18,"Regression"]]},
+ {n:"Probability and statistics",c:"--u5",l:[[19,"Probability and integration"],[20,"E, Var, Cov, Corr"],[21,"Distributions"]]}];
+const KEY="finalguide-reviewed-v1";
+let done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){done={}}
+const map=document.getElementById("map");
+map.innerHTML=units.map(u=>`<div class="unit" style="--c:var(${u.c})"><div class="h">${u.n}</div><div class="tiles">${u.l.map(([k,t])=>`<a class="tile" id="t${k}" href="#l${k}"><span class="no">${k}</span><span>${t}</span></a>`).join("")}</div></div>`).join("");
+const nav=document.getElementById("nav");
+nav.innerHTML=`<div class="navtools"><button type="button" data-all="1">Expand all</button><button type="button" data-all="0">Collapse all</button></div><a href="#core">Core sheet</a><a href="#traps">Top traps</a>`+units.map(u=>`<div class="ng" style="--c:var(${u.c})"><span class="nh">${u.n}</span>${u.l.map(([k,t])=>`<a href="#l${k}"><span class="k">L${k}</span><span class="t">${t}</span></a>`).join("")}</div>`).join("")+`<a href="#types">Question types</a>`;
+const boxes=[...document.querySelectorAll(".chk input")];
+const render=()=>{let c=0;for(const b of boxes){const k=b.dataset.l;b.checked=!!done[k];document.getElementById("t"+k).classList.toggle("done",!!done[k]);nav.querySelector(`a[href="#l${k}"]`)?.classList.toggle("done",!!done[k]);if(done[k])c++}document.getElementById("cnt").textContent=c+"/21"};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+for(const b of boxes)b.addEventListener("change",()=>{done[b.dataset.l]=b.checked;save();render()});
+document.getElementById("reset").addEventListener("click",()=>{done={};save();render()});
+render();
+
+/* ---------- collapsible sections ---------- */
+const CKEY="finalguide-collapsed-v1";
+let shut={};
+try{shut=JSON.parse(localStorage.getItem(CKEY)||"{}")||{}}catch(e){shut={}}
+const saveShut=()=>{try{localStorage.setItem(CKEY,JSON.stringify(shut))}catch(e){}};
+const blocks=[];
+for(const el of document.querySelectorAll("#core,#traps,.lec,#types")){
+ const head=el.classList.contains("lec")?el.querySelector(".lh"):el.querySelector("h2");
+ const h2=head.matches("h2")?head:head.querySelector("h2");
+ const body=document.createElement("div");body.className="cbody";body.id=el.id+"-body";
+ while(head.nextSibling)body.appendChild(head.nextSibling);
+ head.after(body);
+ const b=document.createElement("button");b.type="button";b.className="tog";b.setAttribute("aria-controls",body.id);
+ while(h2.firstChild)b.appendChild(h2.firstChild);
+ h2.appendChild(b);
+ const set=(open,persist=true)=>{b.setAttribute("aria-expanded",open);body.hidden=!open;el.classList.toggle("collapsed",!open);if(persist){if(open)delete shut[el.id];else shut[el.id]=1;saveShut()}};
+ b.addEventListener("click",()=>{set(b.getAttribute("aria-expanded")!=="true");spy()});
+ set(!shut[el.id],false);
+ blocks.push({el,set});
+}
+const openTo=id=>{const bl=blocks.find(x=>x.el.id===id);if(bl&&bl.el.classList.contains("collapsed"))bl.set(true)};
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute("href").slice(1))});
+addEventListener("hashchange",()=>openTo(location.hash.slice(1)));
+if(location.hash)openTo(location.hash.slice(1));
+nav.querySelectorAll("[data-all]").forEach(btn=>btn.addEventListener("click",()=>{for(const x of blocks)x.set(btn.dataset.all==="1");spy()}));
+
+/* highlight the section in view and keep its link visible in the nav */
+const links=new Map([...nav.querySelectorAll("a")].map(a=>[a.getAttribute("href").slice(1),a]));
+let cur=null;
+function spy(){
+ const y=innerHeight*.3;let id=null;
+ for(const {el} of blocks){if(el.getBoundingClientRect().top<=y)id=el.id;else break}
+ if(id===cur)return;
+ if(cur)links.get(cur)?.classList.remove("on");
+ cur=id;const a=id&&links.get(id);if(!a)return;
+ a.classList.add("on");
+ if(getComputedStyle(nav).flexDirection==="column"){const t=a.offsetTop;if(t<nav.scrollTop+60||t+a.offsetHeight>nav.scrollTop+nav.clientHeight-60)nav.scrollTo({top:t-nav.clientHeight/3})}
+ else{const l=a.offsetLeft;if(l<nav.scrollLeft||l+a.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollTo({left:l-nav.clientWidth/3})}
+}
+let tick=0;
+addEventListener("scroll",()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;spy()})}},{passive:true});
+addEventListener("resize",()=>{cur=null;spy()});
+spy();
+
+/* ---------- graphs for L19–L21 (inline SVG) ---------- */
+const C={u1:"var(--u1)",u2:"var(--u2)",u3:"var(--u3)",u4:"var(--u4)",u5:"var(--u5)",red:"var(--red)",ink:"var(--ink)",soft:"var(--soft)",hl:"var(--hl)",hlb:"var(--hlb)",rule:"var(--rule)"};
+const svg=(W,H,s)=>`<svg viewBox="0 0 ${W} ${H}" role="img">${s}</svg>`;
+const T=(x,y,t,a="middle",cls="")=>`<text x="${x}" y="${y}" text-anchor="${a}"${cls?` class="${cls}"`:""}>${t}</text>`;
+const L=(x1,y1,x2,y2,c=C.soft,w=1,d="")=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${d?` stroke-dasharray="${d}"`:""}/>`;
+const frame=(W,H,x0,x1,y0,y1,m={l:30,r:14,t:16,b:26})=>{const X=x=>m.l+(x-x0)/(x1-x0)*(W-m.l-m.r),Y=y=>H-m.b-(y-y0)/(y1-y0)*(H-m.t-m.b);
+ return {X,Y,axes:(xt=[],yt=[],xl=v=>v,yl=v=>v)=>L(m.l,Y(y0),W-m.r,Y(y0),C.soft)+L(m.l,Y(y0),m.l,m.t,C.soft)+xt.map(v=>L(X(v),Y(y0),X(v),Y(y0)+4)+T(X(v),Y(y0)+16,xl(v),"middle","s")).join("")+yt.map(v=>L(m.l-4,Y(v),m.l,Y(v))+T(m.l-7,Y(v)+4,yl(v),"end","s")).join("")}};
+const curve=(f,a,b,F,n=120)=>{let p="";for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;p+=(i?"L":"M")+F.X(x).toFixed(1)+","+F.Y(f(x)).toFixed(1)}return p};
+const areaP=(f,a,b,F,n=80)=>curve(f,a,b,F,n)+`L${F.X(b).toFixed(1)},${F.Y(0).toFixed(1)}L${F.X(a).toFixed(1)},${F.Y(0).toFixed(1)}Z`;
+const bars=(F,data,c,w=.6)=>data.map(([x,y])=>`<rect x="${F.X(x-w/2)}" y="${F.Y(y)}" width="${F.X(x+w/2)-F.X(x-w/2)}" height="${F.Y(0)-F.Y(y)}" fill="${c}" rx="2"/>`).join("");
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const gauss=()=>{let s=0;for(let i=0;i<6;i++)s+=rnd();return s-3};
+const fact=n=>n<2?1:n*fact(n-1);
+const npdf=(x,m=0,s=1)=>Math.exp(-((x-m)**2)/(2*s*s))/(s*Math.sqrt(2*Math.PI));
+
+const V={
+area(){const W=360,H=210,F=frame(W,H,0,2.4,0,1.15),f=x=>.5*x;
+ return svg(W,H,`<path d="${areaP(f,0,2,F)}" fill="${C.u5}" opacity=".15"/><path d="${areaP(f,0,1,F)}" fill="${C.u5}" opacity=".55"/><path d="${curve(f,0,2,F)}" fill="none" stroke="${C.u5}" stroke-width="2.5"/>${L(F.X(2),F.Y(1),F.X(2),F.Y(0),C.u5,2.5)}${F.axes([0,1,2],[0,.5,1])}${T(F.X(.72),F.Y(.08),"area = ¼")}${T(F.X(1.55),F.Y(.33),"total area = 1")}${T(F.X(1.15),F.Y(.95),"p(x) = 0.5x","start")}`)},
+venn(){const W=360,H=190;
+ return svg(W,H,`<circle cx="140" cy="92" r="72" fill="${C.u1}" opacity=".22" stroke="${C.u1}" stroke-width="2"/><circle cx="222" cy="92" r="72" fill="${C.u5}" opacity=".22" stroke="${C.u5}" stroke-width="2"/>${T(100,96,"A")}${T(262,96,"B")}${T(181,90,"A∩B")}${T(181,106,"counted twice","middle","s")}${T(181,182,"P(A∪B) = P(A) + P(B) − P(A∩B)")}`)},
+bayes(){const W=440,H=210,n=(x,y,t,c)=>`<rect x="${x-40}" y="${y-15}" width="80" height="30" rx="6" fill="var(--bg)" stroke="${c}" stroke-width="2"/>${T(x,y+4,t)}`;
+ return svg(W,H,`${L(46,105,128,52,C.u1,2)}${L(46,105,128,158,C.u5,2)}${T(80,66,"0.9","middle","s")}${T(80,152,"0.1","middle","s")}<circle cx="40" cy="105" r="7" fill="${C.ink}"/>${n(168,52,"flu",C.u1)}${n(168,158,"measles",C.u5)}${L(208,52,262,52,C.u1,2)}${L(208,158,262,158,C.u5,2)}${T(235,44,"rash 0.08","middle","s")}${T(235,150,"rash 0.95","middle","s")}${n(304,52,"0.072",C.u1)}${n(304,158,"0.095",C.u5)}${T(304,84,"joint = 0.9 × 0.08","middle","s")}${T(304,190,"joint = 0.1 × 0.95","middle","s")}${T(390,100,"p(r) =","middle")}${T(390,116,"0.167","middle")}${L(346,52,368,92,C.soft,1,"3 3")}${L(346,158,368,124,C.soft,1,"3 3")}`)},
+balance(){const W=360,H=200,F=frame(W,H,.4,3.6,0,.6),d=[[1,.2],[2,.3],[3,.5]],m=2.3;
+ return svg(W,H,`${bars(F,d,C.u5,.5)}${d.map(([x,y])=>T(F.X(x),F.Y(y)-6,y)).join("")}${F.axes([1,2,3],[])}<path d="M${F.X(m)},${F.Y(0)+2}l-9,16h18z" fill="${C.red}"/>${T(F.X(m)+14,F.Y(0)+15,"E[X] = 2.3","start")}`)},
+spread(){const W=380,H=210,F=frame(W,H,-2,42,0,2,{l:14,r:14,t:10,b:26}),row=(xs,y,c,lab)=>{const mu=xs.reduce((a,b)=>a+b)/xs.length;return xs.map(x=>L(F.X(mu),F.Y(y),F.X(x),F.Y(y),x<mu?C.red:C.u2,3)).join("")+xs.map(x=>`<circle cx="${F.X(x)}" cy="${F.Y(y)}" r="5" fill="${c}"/>`).join("")+L(F.X(mu),F.Y(y)-16,F.X(mu),F.Y(y)+16,C.ink,2)+T(14,F.Y(y)-24,lab,"start")};
+ return svg(W,H,`${row([0,1,2,3,4],1.45,C.u1,"{0,1,2,3,4}: mean 2, Var = 2")}${row([0,10,20,30,40],.5,C.u5,"{0,…,40}: mean 20, Var = 200")}${F.axes([0,10,20,30,40],[])}`)},
+cov(){const W=420,H=170,p=(ox,kind,lab)=>{seed=kind==="pos"?11:kind==="neg"?23:41;const w=124,h=124,y0=14,q=(x,y,c)=>`<rect x="${x}" y="${y}" width="${w/2}" height="${h/2}" fill="${c}"/>`;
+  let s=q(ox+w/2,y0,C.hl)+q(ox,y0+h/2,C.hl)+q(ox,y0,C.rule)+q(ox+w/2,y0+h/2,C.rule);
+  for(let i=0;i<26;i++){const a=gauss()*.8;const b=kind==="pos"?a+gauss()*.35:kind==="neg"?-a+gauss()*.35:gauss()*.8;s+=`<circle cx="${(ox+w/2+a*26).toFixed(1)}" cy="${(y0+h/2-b*26).toFixed(1)}" r="3.2" fill="${C.u5}"/>`}
+  return s+L(ox+w/2,y0,ox+w/2,y0+h,C.ink,1,"4 3")+L(ox,y0+h/2,ox+w,y0+h/2,C.ink,1,"4 3")+T(ox+w-10,y0+15,"+")+T(ox+10,y0+h-6,"+")+T(ox+10,y0+15,"−")+T(ox+w-10,y0+h-6,"−")+T(ox+w/2,y0+h+20,lab)};
+ return svg(W,H,p(6,"pos","Cov > 0")+p(148,"neg","Cov < 0")+p(290,"none","Cov ≈ 0"))},
+corr(){const W=440,H=160,rs=[-1,-.5,0,.5,1];let s=L(30,124,410,124,C.soft,1.5);
+ rs.forEach((r,k)=>{const cx=40+k*90;seed=101+k;for(let i=0;i<22;i++){const a=gauss()*.7,e=gauss()*.7,b=r*a+Math.sqrt(1-r*r)*e;s+=`<circle cx="${(cx+a*24).toFixed(1)}" cy="${(56-b*24).toFixed(1)}" r="3" fill="${r>0?C.u2:r<0?C.red:C.soft}"/>`}s+=L(cx,118,cx,130,C.ink,1.5)+T(cx,148,"ρ = "+r)});
+ return svg(W,H,s)},
+normal(){const W=380,H=210,F=frame(W,H,-3.6,3.6,0,.45,{l:14,r:14,t:30,b:28});
+ return svg(W,H,`<path d="${areaP(npdf,-2,2,F)}" fill="${C.u5}" opacity=".2"/><path d="${areaP(npdf,-1,1,F)}" fill="${C.u5}" opacity=".45"/><path d="${curve(npdf,-3.6,3.6,F)}" fill="none" stroke="${C.u5}" stroke-width="2.5"/>${F.axes([-2,-1,0,1,2],[],v=>v===0?"μ":(v>0?"μ+":"μ−")+(Math.abs(v)===1?"σ":"2σ"))}${T(F.X(0),F.Y(.2),"68%")}${T(F.X(-1.5),F.Y(.035),"13.5%")}${T(F.X(1.5),F.Y(.035),"13.5%")}${L(F.X(-1),F.Y(.43),F.X(1),F.Y(.43),C.ink,1.5)}${T(F.X(0),F.Y(.43)-6,"±1σ")}`)},
+bern(){const W=220,H=150,F=frame(W,H,-.6,1.6,0,.7,{l:26,r:8,t:14,b:24}),d=[[0,.6],[1,.4]];
+ return svg(W,H,bars(F,d,C.u5,.5)+d.map(([x,y])=>T(F.X(x),F.Y(y)-5,x?"θ = 0.4":"1−θ = 0.6")).join("")+F.axes([0,1],[]))},
+cat(){const W=220,H=150,F=frame(W,H,.4,3.6,0,.6,{l:26,r:8,t:14,b:24}),d=[[1,.4],[2,.1],[3,.5]],n=["breakfast","lunch","dinner"];
+ return svg(W,H,bars(F,d,C.u5,.55)+d.map(([x,y])=>T(F.X(x),F.Y(y)-5,"θ"+x+"="+y)).join("")+F.axes([1,2,3],[],v=>n[v-1]))},
+dunif(){const W=220,H=150,F=frame(W,H,.4,6.6,0,.25,{l:26,r:8,t:14,b:24}),d=[1,2,3,4,5,6].map(x=>[x,1/6]);
+ return svg(W,H,bars(F,d,C.u5,.6)+T(F.X(3.5),F.Y(1/6)-8,"every bar = 1/d = 1/6")+F.axes([1,2,3,4,5,6],[]))},
+cunif(){const W=220,H=150,F=frame(W,H,0,10,0,.3,{l:26,r:8,t:14,b:24});
+ return svg(W,H,`<rect x="${F.X(2)}" y="${F.Y(1/6)}" width="${F.X(8)-F.X(2)}" height="${F.Y(0)-F.Y(1/6)}" fill="${C.u5}" opacity=".35" stroke="${C.u5}" stroke-width="2"/>${T(F.X(5),F.Y(1/6)-8,"height 1/(b−a)")}${T(F.X(5),F.Y(.06),"area = 1")}${F.axes([2,8],[],v=>v===2?"a":"b")}`)},
+pois(){const W=220,H=150,F=frame(W,H,-.6,12.6,0,.23,{l:26,r:8,t:14,b:24}),d=[...Array(13).keys()].map(x=>[x,4**x*Math.exp(-4)/fact(x)]);
+ return svg(W,H,bars(F,d,C.u5,.7)+L(F.X(4),F.Y(.215),F.X(4),F.Y(0),C.red,1.5,"3 3")+T(F.X(4)+4,F.Y(.21),"peak near θ = 4","start")+F.axes([0,4,8,12],[]))},
+expo(){const W=220,H=150,F=frame(W,H,0,3,0,2.15,{l:26,r:8,t:14,b:24}),f=x=>2*Math.exp(-2*x);
+ return svg(W,H,`<path d="${areaP(f,1,3,F)}" fill="${C.red}" opacity=".45"/><path d="${curve(f,0,3,F)}" fill="none" stroke="${C.u5}" stroke-width="2.5"/>${T(F.X(.25),F.Y(2.02),"θ = 2","start")}${T(F.X(1.5),F.Y(.6),"P(X>a) = e^(−θa)","start")}${F.axes([0,1,2,3],[],v=>v===1?"a=1":v)}`)},
+gaus(){const W=220,H=150,F=frame(W,H,-3.4,3.4,0,.46,{l:12,r:8,t:14,b:24});
+ return svg(W,H,`<path d="${areaP(npdf,-3.4,3.4,F)}" fill="${C.u5}" opacity=".15"/><path d="${curve(npdf,-3.4,3.4,F)}" fill="none" stroke="${C.u5}" stroke-width="2.5"/>${L(F.X(0),F.Y(.4),F.X(0),F.Y(0),C.ink,1.2,"3 3")}${L(F.X(0),F.Y(.24),F.X(1),F.Y(.24),C.red,2)}${T(F.X(.5),F.Y(.24)-5,"σ")}${F.axes([0],[],()=>"μ")}`)}
+};
+for(const f of document.querySelectorAll("figure.viz[data-viz]")){const r=V[f.dataset.viz];if(r)f.insertAdjacentHTML("afterbegin",r())}
+
+const go=()=>{if(window.renderMathInElement)renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false,ignoredTags:["script","noscript","style","textarea","pre","code"]})};
+if(document.readyState==="complete")go();else window.addEventListener("load",go);
+}
+</script>
+</body>
+</html>

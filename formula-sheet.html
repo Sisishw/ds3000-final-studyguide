@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula Sheet to Memorize, Lectures 1–21</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+@page{size:letter;margin:0.45in 0.45in 0.5in}
+*{box-sizing:border-box}
+:root{--ink:#1d1f22;--soft:#5c6066;--rule:#d9dbd6;--red:#d4372c;--hl:#fff3a6;
+--u1:#2f6fde;--u2:#0f9488;--u3:#8a46d6;--u4:#d9711b;--u5:#c2337a}
+body{margin:0;color:var(--ink);font:9.4pt/1.5 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{max-width:7.6in;margin:0 auto;padding:16px 0}
+header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2.5px solid var(--ink);padding-bottom:4px;margin-bottom:8px}
+h1{font-size:17pt;margin:0;letter-spacing:-.01em}
+header p{margin:0;color:var(--soft);font-size:8.5pt;text-align:right}
+.cols{column-count:2;column-gap:18px;column-rule:1px solid var(--rule)}
+.unit{break-inside:avoid-column;font-size:10pt;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--c);border-bottom:2px solid var(--c);margin:14px 0 7px;padding-bottom:2px}
+.unit:first-child{margin-top:0}
+.lec{break-inside:avoid;margin:0 0 11px;padding-left:7px;border-left:3px solid var(--c)}
+.lec h2{font-size:9.6pt;margin:0 0 3px;font-weight:800}
+.lec h2 .k{color:var(--c);margin-right:4px}
+.lec p{margin:0 0 6px}
+.lec p:last-child{margin-bottom:0}
+.lec ul{margin:1px 0;padding-left:14px}
+.lec li{margin:0 0 3px}
+.box{background:var(--hl);border-radius:2px;padding:0 2px;white-space:nowrap;display:inline-block}
+.grp{break-inside:avoid}
+.katex{font-size:1em;white-space:nowrap;display:inline-block;max-width:100%}
+.it{display:inline-block;white-space:nowrap;margin-right:1.3em;max-width:100%}
+.it:last-child{margin-right:0}
+.lec p .n,.lec .n{white-space:normal}
+.katex-display{margin:2px 0}
+table{border-collapse:collapse;width:100%;font-size:8.6pt;margin:2px 0}
+th,td{border-bottom:1px solid var(--rule);padding:3.5px 3px;text-align:left;vertical-align:top}
+th{border-bottom:1.5px solid var(--ink)}
+.n{color:var(--soft);font-size:8.4pt}
+.trap{color:var(--red);font-weight:600}
+footer{margin-top:8px;border-top:1px solid var(--rule);padding-top:4px;color:var(--soft);font-size:8pt}
+@media screen{body{background:#f4f4f1}.page{background:#fff;padding:.45in;margin:16px auto;box-shadow:0 1px 6px rgba(0,0,0,.12)}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+ <h1>Formula sheet to memorize · L1–L21</h1>
+ <p>Closed notes, no calculator. Write these from memory.<br>Unsimplified answers like $\sqrt{29}$ or $4^{20}$ are fine.</p>
+</header>
+
+<div class="cols">
+
+<div class="grp"><div class="unit" style="--c:var(--u1)">Linear algebra basics</div>
+<div class="lec" style="--c:var(--u1)"><h2><span class="k">L1</span>Vectors and norms</h2>
+<p><span class="it">$\|x\|_p=\big(\sum_i|x_i|^p\big)^{1/p}$</span></p>
+<p><span class="it">$\|x\|_1=\sum|x_i|$</span><span class="it">$\|x\|_2=\sqrt{\sum x_i^2}$</span><span class="it">$\|x\|_\infty=\max_i|x_i|$</span></p>
+<p><span class="it">$\|x\|_0$ = number of non-zeros (not a true norm)</span></p>
+<p><span class="it">$\|x\|_2^2=x^\top x$</span><span class="it">Unit vector: $\hat v=v/\|v\|_2$</span></p>
+<p><span class="it">Dot: $x^\top y=\sum x_iy_i$ (scalar)</span><span class="it">Outer: $xy^\top$ (matrix)</span></p>
+<p class="n">Norm rules: $\|x\|\ge0$ (0 only if $x=0$) · $\|\alpha x\|=|\alpha|\|x\|$ · $\|x+y\|\le\|x\|+\|y\|$</p>
+</div></div>
+
+<div class="lec" style="--c:var(--u1)"><h2><span class="k">L2</span>Matrix operations</h2>
+<p><span class="it box">$(AB)^\top=B^\top A^\top$</span><span class="it">$(A+B)^\top=A^\top+B^\top$</span></p>
+<p><span class="it">$(AB)C=A(BC)$</span><span class="it">$A(B+C)=AB+AC$</span><span class="it">$AB\neq BA$</span></p>
+<p><span class="it">$\langle X,Y\rangle=\mathrm{Tr}(X^\top Y)=\sum_{ij}X_{ij}Y_{ij}$</span></p>
+<p><span class="it">$\mathrm{Tr}(ab^\top)=a^\top b$</span><span class="it">$\mathrm{Tr}(vv^\top)=\|v\|_2^2$</span></p>
+</div>
+
+<div class="lec" style="--c:var(--u1)"><h2><span class="k">L3–L4</span>Elimination and solution types</h2>
+<p><b>REF</b>: zeros below each leading 1</p>
+<p><b>RREF</b>: zeros above and below (the exam asks for RREF)</p>
+<ul><li>Row $[0\cdots0\,|\,b\neq0]$ → <b>no solution</b></li>
+<li>Pivot in every variable column → <b>unique</b></li>
+<li>A free variable, no contradiction → <b>infinitely many</b></li></ul>
+</div>
+
+<div class="lec" style="--c:var(--u1)"><h2><span class="k">L5</span>Transformations</h2>
+<p><span class="it">Prof. Wu's rotation (<b>clockwise</b>): $R=\begin{bmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{bmatrix}$</span></p>
+<p class="n">Counter-clockwise: plug in $-\theta$</p>
+<p><span class="it">$R_z(\theta)=\begin{bmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{bmatrix}$</span></p>
+<p class="n">$R_x$ and $R_y$ keep the 1 on their own axis</p>
+<p><span class="it">$\mathbb 1^\top v=\sum v_i$</span><span class="it">$\mathbb 1\mathbb 1^\top$ = all-ones matrix</span></p>
+<p><span class="it">Centering: $C=I-\tfrac1n\mathbb 1\mathbb 1^\top$</span></p>
+<p class="n">$CX$ subtracts the column means</p>
+</div>
+
+<div class="lec" style="--c:var(--u1)"><h2><span class="k">L6</span>Determinant, Frobenius, inverse</h2>
+<p><span class="it">$\|A\|_F=\sqrt{\sum_{ij}a_{ij}^2}$</span><span class="it">$\begin{vmatrix}a&b\\c&d\end{vmatrix}=ad-bc$</span></p>
+<p><span class="it">$\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=a(ei-fh)-b(di-fg)+c(dh-eg)$</span></p>
+<p><span class="it">$|cA|=c^n|A|$</span><span class="it">$|AB|=|A||B|$</span><span class="it">$|A^\top|=|A|$</span><span class="it">$|A^{-1}|=1/|A|$</span></p>
+<p>Triangular: det = product of the diagonal</p>
+<p><span class="it box">$\begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\dfrac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$</span><span class="it">$[A|I]\to[I|A^{-1}]$</span></p>
+<p><span class="it">$(AB)^{-1}=B^{-1}A^{-1}$</span><span class="it">$(cA)^{-1}=\tfrac1cA^{-1}$</span><span class="it">$x=A^{-1}y$</span></p>
+</div>
+
+<div class="lec" style="--c:var(--u1)"><h2><span class="k">L7</span>Span, rank, dependence</h2>
+<p><span class="it">$\mathrm{Span}(V)=\{\sum\alpha_iv_i\}$</span></p>
+<p><span class="it">$u\in\mathrm{Span}(V)\iff[v_1\ v_2\cdots]\alpha=u$ is solvable</span></p>
+<p><b>rank = number of pivots</b></p>
+<p>Free variables = redundant vectors</p>
+<p>Full rank: rank = number of vectors</p>
+<p><span class="it">Dependent $\iff\sum\alpha_iv_i=0$, $\alpha$ not all 0</span></p>
+<p><span class="it">$\iff$ nontrivial null space</span></p>
+</div>
+
+<div class="grp"><div class="unit" style="--c:var(--u2)">Geometry and spaces</div>
+<div class="lec" style="--c:var(--u2)"><h2><span class="k">L8</span>Projection and error</h2>
+<p><span class="it">$x^\top y=\|x\|_2\|y\|_2\cos\theta$</span><span class="it">$\cos\theta=\hat x^\top\hat y$</span></p>
+<p><span class="it">Point at distance $k$ along $x$: $k\hat x$</span></p>
+<p><span class="it box">$\alpha=v^\top\hat u$</span><span class="it box">$d=(v^\top\hat u)\hat u=\dfrac{v^\top u}{u^\top u}u$</span></p>
+<p><span class="it">$e=v-d$</span><span class="it box">$\text{error}=\|v-d\|_2$</span></p>
+</div></div>
+
+<div class="lec" style="--c:var(--u2)"><h2><span class="k">L9</span>Orthogonality</h2>
+<p><span class="it">Orthogonal: $v_i^\top v_j=0$ for $i\ne j$</span></p>
+<p><span class="it">Orthonormal: also $\|v_i\|=1$</span></p>
+<p><span class="it">Gram $VV^\top$: diagonal if orthogonal, $=I$ if orthonormal</span></p>
+<p><span class="it">Square orthonormal: <span class="box">$U^{-1}=U^\top$</span></span></p>
+<p><span class="it">Coordinates: $\alpha=Ux$</span><span class="it">Projection: $d=U^\top Ux$</span></p>
+</div>
+
+<div class="lec" style="--c:var(--u2)"><h2><span class="k">L10</span>Row, column, null spaces</h2>
+<p><span class="it">$\mathcal N(A)=\{x:Ax=0\}$</span></p>
+<p><span class="it box">$\mathrm{rank}(A)+\dim\mathcal N(A)=\#\text{columns}$</span></p>
+<p><span class="it">$\dim\mathcal N(A)$ = number of free variables</span></p>
+<p>Only $x=0$ → trivial null space</p>
+</div>
+
+<div class="grp"><div class="unit" style="--c:var(--u3)">Decompositions</div>
+<div class="lec" style="--c:var(--u3)"><h2><span class="k">L11</span>Eigendecomposition</h2>
+<p><span class="it">$Av=\lambda v$</span><span class="it">$|A-\lambda I|=0$</span><span class="it">$v\in\mathcal N(A-\lambda I)$</span></p>
+<p><span class="it box">$A=V\Lambda V^{-1}$</span></p>
+<p><span class="it">Symmetric: <span class="box">$A=V\Lambda V^\top=\sum\lambda_iv_iv_i^\top$</span></span></p>
+</div></div>
+
+<div class="lec" style="--c:var(--u3)"><h2><span class="k">L12</span>SVD (L12 notation) and powers</h2>
+<p><span class="it">$A=V\Sigma U^\top=\sum\sigma_iv_iu_i^\top$</span></p>
+<p class="n">$V$ from $AA^\top$ (column space), $U$ from $A^\top A$ (row space)</p>
+<p><span class="it">$V=AU\Sigma^{-1}$</span><span class="it">$U^\top=\Sigma^{-1}V^\top A$</span></p>
+<p><span class="it">$\sigma_i=\sqrt{\lambda_i(A^\top A)}$</span></p>
+<p><span class="it">$A^n=V\Lambda^nV^{-1}$</span><span class="it">symmetric: $A^n=V\Lambda^nV^\top$</span></p>
+<p><span class="it">$\mathrm{diag}(a,b)^n=\mathrm{diag}(a^n,b^n)$</span></p>
+<p><span class="it">$AA^\top=V\Sigma^2V^\top$</span><span class="it">$AA^\top A=V\Sigma^3U^\top$</span></p>
+</div>
+
+<div class="lec" style="--c:var(--u3)"><h2><span class="k">L13</span>Standard SVD, low rank</h2>
+<p><span class="it box">$A=U\Sigma V^\top=\sum\sigma_iu_iv_i^\top$</span></p>
+<p class="n">$U$ from $AA^\top$, $V$ from $A^\top A$</p>
+<p><span class="it">$u_i=\frac1{\sigma_i}Av_i$</span><span class="it">$U=AV\Sigma^{-1}$</span><span class="it">$V^\top=\Sigma^{-1}U^\top A$</span></p>
+<p><span class="it">Rank-$k$: <span class="box">$\hat A_k=\sum_{i=1}^k\sigma_iu_iv_i^\top$</span></span></p>
+</div>
+
+<div class="grp"><div class="unit" style="--c:var(--u4)">Calculus and optimization</div>
+<div class="lec" style="--c:var(--u4)"><h2><span class="k">L14</span>Derivative rules</h2>
+<p><span class="it">$(c)'=0$</span><span class="it">$(x^n)'=nx^{n-1}$</span><span class="it">$(ab)'=a'b+ab'$</span></p>
+<p><span class="it">Chain: $\frac{df}{dx}=\frac{df}{dg}\frac{dg}{dx}$</span><span class="it">$(e^{kx})'=ke^{kx}$</span><span class="it">$(a^x)'=a^x\ln a$</span></p>
+<p><span class="it">$(\ln x)'=\frac1x$</span><span class="it">$\log_bx=\frac{\ln x}{\ln b}$</span><span class="it">$(\log_bx)'=\frac1{x\ln b}$</span></p>
+</div></div>
+
+<div class="lec" style="--c:var(--u4)"><h2><span class="k">L15–L16</span>Gradients and matrix calculus</h2>
+<p><span class="it">$\nabla f=[\partial f/\partial x_1,\dots,\partial f/\partial x_n]^\top$ (same size as $x$)</span></p>
+<table>
+<tr><th>$f$</th><th>$\nabla f$</th><th>$f$</th><th>$\nabla f$</th></tr>
+<tr><td>$y^\top x$</td><td>$y$</td><td>$\|x\|_2$</td><td>$x/\|x\|_2$</td></tr>
+<tr><td>$x^\top\mathbb 1$</td><td>$\mathbb 1$</td><td>$\|x\|_2^2$</td><td>$2x$</td></tr>
+<tr><td>$x^\top Ax$</td><td>$(A+A^\top)x$</td><td>$\|x\|_1$</td><td>$\mathrm{sign}(x)$</td></tr>
+<tr><td>$x^\top Ax$, sym.</td><td>$2Ax$</td><td>$\|Az\|_1$</td><td>$A^\top\mathrm{sign}(Az)$</td></tr>
+<tr><td>$(Aw-y)^\top(Aw-y)$</td><td>$2A^\top(Aw-y)$</td><td>$\ln(\beta^\top z)$</td><td>$\beta/(\beta^\top z)$</td></tr>
+<tr><td>$e^{-x^\top Ax}$</td><td>$-e^{-x^\top Ax}(A+A^\top)x$</td><td>$\sigma(x)$</td><td>$\sigma(1-\sigma)$</td></tr>
+<tr><td>$\mathrm{ReLU}(w^\top x)$</td><td>$\mathbb 1_{(w^\top x>0)}x$</td><td></td><td></td></tr>
+</table>
+<p><span class="it">MSE: $\nabla_w\frac1n\sum(w^\top x_i-y_i)^2=\frac2n\sum(w^\top x_i-y_i)x_i$</span></p>
+<p><span class="it">Matrix form: $\nabla\frac1n\|Xw-y\|^2=\frac2nX^\top(Xw-y)$</span></p>
+<p><span class="it">Logistic: $\frac{d}{dw}\frac1{1+e^{-w^\top x}}=\frac{e^{-w^\top x}}{(1+e^{-w^\top x})^2}x$</span></p>
+<p><span class="it">MLE Gaussian: $\frac{d}{d\mu}=\frac1{\sigma^2}\sum(x_i-\mu)$</span></p>
+<p><span class="it">MLE exponential: $f'=\frac n\lambda-\sum x_i$</span></p>
+<p><span class="it">MLE uniform: $\nabla_{[a,b]}=\big[\frac n{b-a},-\frac n{b-a}\big]^\top$</span></p>
+<p><span class="it">$\max x^\top Ax$ s.t. $x^\top x=1$ → $Qx=\lambda x$, $Q=\frac12(A+A^\top)$</span></p>
+<p class="n">Answer: the eigenvector of the largest eigenvalue</p>
+</div>
+
+<div class="lec" style="--c:var(--u4)"><h2><span class="k">L17–L18</span>Optimization and regression</h2>
+<p>Closed form: set $\nabla f=0$ and solve</p>
+<p><span class="it">GD: <span class="box">$x_{\text{next}}=x_{\text{now}}-\eta\nabla f(x_{\text{now}})$</span></span></p>
+<p><span class="it">$\Phi$ = rows $\phi(x_i)^\top$</span><span class="it">$\nabla\mathcal L=\frac2n\Phi^\top(\Phi w-y)$</span></p>
+<p><span class="it box">$w=(\Phi^\top\Phi)^{-1}\Phi^\top y$</span></p>
+</div>
+
+<div class="grp"><div class="unit" style="--c:var(--u5)">Probability and statistics</div>
+<div class="lec" style="--c:var(--u5)"><h2><span class="k">L19</span>Probability and integration</h2>
+<p><span class="it">$P(A\cup B)=P(A)+P(B)-P(A\cap B)$</span></p>
+<p class="n">Mutually exclusive: drop the last term. All outcomes sum to 1.</p>
+<p><span class="it">$P(a\le X\le b)=\int_a^bp(x)dx=F(b)-F(a)$</span></p>
+<p><span class="it">$F'=p$</span><span class="it">$P(X=c)=0$ for continuous $X$</span></p>
+<p><span class="it">Marginal: $p(x)=\sum_yp(x,y)$</span><span class="it">Conditional: $p(x|y)=\frac{p(x,y)}{p(y)}$</span></p>
+<p><span class="it">Independent: $p(x,y)=p(x)p(y)$</span></p>
+<p><span class="it">Bayes: <span class="box">$p(x|y)=\dfrac{p(y|x)p(x)}{p(y)}$</span></span><span class="it">$p(y)=\sum_xp(y|x)p(x)$</span></p>
+<p><span class="it">$\int x^ndx=\frac{x^{n+1}}{n+1}$ ($n\ne-1$)</span><span class="it">$\int\frac1xdx=\ln|x|$</span></p>
+<p><span class="it">$\int e^xdx=e^x$</span><span class="it">$\int a^xdx=\frac{a^x}{\ln a}$</span><span class="it">$\int_0^\infty e^{-\theta y}dy=\frac1\theta$</span></p>
+</div></div>
+
+<div class="lec" style="--c:var(--u5)"><h2><span class="k">L20</span>E, Var, Cov, Corr</h2>
+<p><span class="it">$\mathbb E[X]=\sum x_ip(x_i)$ or $\int xp(x)dx$</span></p>
+<p><span class="it">$\mathbb E[f(X)]=\int f(x)p(x)dx$</span><span class="it">$\bar x=\frac1n\sum x_i$</span></p>
+<p><span class="it">$Var=\mathbb E[(X-\mu)^2]$</span><span class="it">$\sigma=\sqrt{Var}$</span></p>
+<p><span class="it">Population: $\frac1n\sum(x_i-\bar x)^2$</span><span class="it">Sample: $\frac1{n-1}\sum(x_i-\bar x)^2$</span></p>
+<p><span class="it">$Cov=\frac1n\sum(x_i-\bar x)(y_i-\bar y)$</span><span class="it">$Var[X]=Cov[X,X]$</span></p>
+<p><span class="it box">$\rho=\dfrac{Cov}{\sigma_x\sigma_y}$</span><span class="it">$-1\le\rho\le1$</span></p>
+</div>
+
+<div class="lec" style="--c:var(--u5)"><h2><span class="k">L21</span>Distributions</h2>
+<table>
+<tr><th>Name</th><th>$p(x)$</th><th>Parameter</th></tr>
+<tr><td>Bernoulli</td><td>$\theta^x(1-\theta)^{1-x}$</td><td>$\theta$ = fraction of 1s</td></tr>
+<tr><td>Categorical</td><td>$\prod_i\theta_i^{x_i}$</td><td>$\theta_i$ = class fraction</td></tr>
+<tr><td>Uniform</td><td>$\frac1d$ or $\frac1{b-a}$</td><td>none</td></tr>
+<tr><td>Poisson</td><td>$\frac{\theta^xe^{-\theta}}{x!}$</td><td>$\theta$ = mean count</td></tr>
+<tr><td>Exponential</td><td>$\theta e^{-\theta x}$</td><td>$\theta$ = 1 / mean time</td></tr>
+<tr><td>Gaussian</td><td>$\frac1{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$</td><td>$\mu=\bar x$, $\sigma^2=\frac1n\sum(x_i-\bar x)^2$</td></tr>
+</table>
+<p><span class="it">$P(X>a)=e^{-\theta a}$</span><span class="it">$P(X\le a)=1-e^{-\theta a}$</span></p>
+<p class="trap">Poisson θ = mean. Exponential θ = 1/mean.</p>
+</div>
+
+<div class="lec" style="--c:var(--soft)"><h2>No-calculator values</h2>
+<p><span class="it">$\theta$: $0,\frac\pi6,\frac\pi4,\frac\pi3,\frac\pi2$</span></p>
+<p><span class="it">$\sin$: $0,\frac12,\frac{\sqrt2}2,\frac{\sqrt3}2,1$</span><span class="it">$\cos$: same, reversed</span></p>
+<p><span class="it">$e^0=1$</span><span class="it">$\ln1=0$</span><span class="it">$\ln e=1$</span><span class="it">$e\approx2.718$</span></p>
+<p><span class="it">$3!=6$</span><span class="it">$4!=24$</span><span class="it">$5!=120$</span></p>
+<p>Triples: 3-4-5, 5-12-13, 8-15-17</p>
+</div>
+
+</div>
+<footer>Highlighted = most-tested. Built from the course study guide (L1–L21 slides and both exam-prep decks).</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+addEventListener("load",()=>{renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false});document.body.dataset.ready="1"});
+</script>
+</body>
+</html>

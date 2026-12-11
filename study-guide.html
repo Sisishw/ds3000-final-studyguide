@@ -35,6 +35,10 @@ p{margin:6px 0}
 .lede b{color:var(--ink)}
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
 .prog{text-align:right}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dl a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none}
+.dl a:first-child{background:var(--red);border-color:var(--red);color:#fff}
+.dl a:hover{border-color:var(--ink)}
 .prog .n{font-size:44px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
 .prog .l{color:var(--soft);font-size:14px}
 .prog button{margin-top:8px;font:inherit;font-size:14px;background:none;border:1px solid var(--rule);color:var(--soft);border-radius:6px;padding:6px 10px;min-height:36px;cursor:pointer}
@@ -139,6 +143,7 @@ figure.viz figcaption b{color:var(--ink)}
   <div>
    <h1>Final exam study guide, Lectures 1–21</h1>
    <p class="lede">Closed notes, no calculator. For each lecture: the <b>key point</b> (red box), the <b>formulas to memorize</b> (yellow), the <b>hand procedures</b>, and the <b>traps</b> (red). Lectures 19–21 include graphs. Built from Prof. Wu's slides and both exam-prep decks. Leaving radicals and fractions unsimplified (like $\sqrt{29}$ or $4^{20}$) is allowed.</p>
+   <p class="dl"><a href="formula-sheet.pdf" download>Download the formula sheet (PDF)</a><a href="formula-sheet.html">View it as a page</a></p>
   </div>
   <div class="prog"><div class="n" id="cnt">0/21</div><div class="l">lectures reviewed</div><button id="reset" type="button">Clear ticks</button></div>
  </div>
